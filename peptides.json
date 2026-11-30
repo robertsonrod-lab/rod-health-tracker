@@ -42,6 +42,27 @@
     "disclaimer": "No human trial data for the blend. Figures are commonly cited research-use only and follow the component peptides: BPC-157 250–500 mcg once or twice daily, and TB-500 2–5 mg twice weekly."
   },
   {
+    "id": "klow",
+    "name": "KLOW",
+    "aka": [
+      "KLOW blend",
+      "KLOW peptide",
+      "GHK-Cu/BPC-157/TB-500/KPV"
+    ],
+    "use": "Four-peptide repair blend of GHK-Cu, BPC-157, TB-500 and KPV, used for skin, tissue repair and recovery. GLOW is the three-peptide version without KPV.",
+    "vial": "Commonly 80 mg lyophilized (50 mg GHK-Cu + 10 mg each of BPC-157, TB-500 and KPV), often reconstituted in 2 mL",
+    "vialMg": 80,
+    "waterMl": 2,
+    "mgPerMl": 40,
+    "typicalDose": 4,
+    "typicalDoseUnit": "mg",
+    "doseRange": "2–6 mg of the whole blend once daily. 2 mg is about 5 units (1.25 mg GHK-Cu + 250 mcg of each of the others); 6 mg is about 15 units.",
+    "frequency": "Once daily",
+    "evidence": "No human trial of the blend. Figures are commonly cited research-use only and depend on the vial ratio. See also GHK-Cu, BPC-157, TB-500 and KPV. Not TGA or FDA approved.",
+    "route": "subcutaneous",
+    "disclaimer": "No human trial of the blend. Figures are commonly cited research-use only and depend on the vial ratio. A typical 80 mg vial is 50 mg GHK-Cu plus 10 mg each of BPC-157, TB-500 and KPV, but ratios vary by seller, so use the vial label. See also GHK-Cu, BPC-157, TB-500 and KPV. Not TGA or FDA approved."
+  },
+  {
     "id": "kcu",
     "name": "KCU",
     "aka": [
