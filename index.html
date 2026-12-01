@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 <header class="top">
@@ -161,6 +161,10 @@
       <p class="hint">Weight defaults to your latest reading. Height, age, sex, activity and goal are saved.</p>
     </form>
     <div class="card"><div id="dOut"></div></div>
+    <div class="card">
+      <h2>Estimated daily deficit (from weight trend)</h2>
+      <div id="dTrend"></div>
+    </div>
     <div class="card"><h2>Deficit on logged days (estimate)</h2><div id="dDays"></div></div>
   </section>
 
@@ -295,6 +299,6 @@
   <button data-tab="more"><span>☰</span>More</button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

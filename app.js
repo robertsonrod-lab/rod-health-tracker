@@ -1112,32 +1112,81 @@ on('#pasteItems', 'input', e => {
 $('#pasteSave').addEventListener('click', () => { if (pasteParsed) applyCode(pasteParsed, $('#pasteTarget').value || null); });
 $('#pasteCancel').addEventListener('click', () => { $('#pastePanel').hidden = true; pasteParsed = null; if ($('#pasteItems')) $('#pasteItems').innerHTML = ''; });
 window.HB = { parseHB, makeHB };
-window.HT = { lostBasis,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, syringeFillOf, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get state() { return S; } };
+window.HT = { lostBasis, weightTrendDeficit, renderDeficitTrend,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, syringeFillOf, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get state() { return S; } };
 
 /* ========== DEFICIT ========== */
 function weightOn(iso) {
   const ws = sortedWeights().filter(w => w.date <= iso);
   return ws.length ? ws[ws.length - 1].kg : (sortedWeights()[0] || {}).kg;
 }
+function trendHost() {
+  let el = $('#dTrend');
+  if (el) return el;
+  const days = $('#dDays');
+  if (!days || !days.parentElement) return null;
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<h2>Estimated daily deficit (from weight trend)</h2><div id="dTrend"></div>';
+  days.parentElement.before(card);
+  return $('#dTrend');
+}
+function weightTrendDeficit() {
+  const ws = sortedWeights();
+  if (ws.length < 2) return { ok: false, reason: 'need-two' };
+  const first = ws[0], last = ws[ws.length - 1];
+  const days = daysBetween(first.date, last.date);
+  if (!(days > 0)) return { ok: false, reason: 'zero-span', first, last };
+  const lostKg = first.kg - last.kg;
+  const kcal = lostKg * 7700 / days;
+  return { ok: true, first, last, days, lostKg, kcal, kj: kcal * KJ };
+}
+function renderDeficitTrend() {
+  const el = trendHost(); if (!el) return;
+  const t = weightTrendDeficit();
+  const note = 'Estimate derived from the weight-loss trend. Water, glycogen and muscle shifts make this approximate, especially over short spans.';
+  if (!t.ok) {
+    const msg = t.reason === 'zero-span'
+      ? 'Need weigh-ins on two different days to estimate a daily deficit from the trend.'
+      : 'Need at least two weigh-ins on different days to estimate a daily deficit from the trend.';
+    el.innerHTML = `<p class="hint">${esc(msg)}</p><p class="hint">${esc(note)}</p>`;
+    return;
+  }
+  const surplus = t.kcal < -0.5;
+  const mag = Math.abs(t.kcal);
+  const label = surplus ? 'Estimated daily surplus' : 'Estimated daily deficit';
+  const tone = surplus ? 'warn' : (t.kcal > 0.5 ? 'good' : '');
+  const inputs = `${kg(t.first.kg)} to ${kg(t.last.kg)} kg over ${t.days} day${t.days === 1 ? '' : 's'}, ${fmtDate(t.first.date)} to ${fmtDate(t.last.date)}`;
+  el.innerHTML = `<div class="metrics">
+    ${metric(fmtN(mag) + ' cal', label, fmtN(Math.abs(t.kj)) + ' kJ', tone)}
+  </div>
+  <p class="hint">${esc(inputs)}</p>
+  <p class="hint">${esc(note)}</p>`;
+}
 function renderDeficit() {
+  renderDeficitTrend();
   const f = $('#dForm'), st = S.settings;
-  if (!f.act.options.length) f.act.innerHTML = Object.entries(ACTIVITY).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+  if (!f) return;
+  if (f.act && !f.act.options.length) f.act.innerHTML = Object.entries(ACTIVITY).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
   if (!f.dataset.init) {
     const ws = sortedWeights();
-    f.wt.value = ws.length ? ws[ws.length - 1].kg : '';
-    f.ht.value = st.height ?? ''; f.age.value = st.age ?? ''; f.sex.value = st.sex || 'male'; f.act.value = st.activity || 'light';
-    f.goal.value = st.goal ?? '';
-    const t = dayTotals(todayISO());
-    f.intake.value = t.hasCal ? Math.round(t.cal) : (Number.isFinite(num(st.calMin)) ? Math.round((num(st.calMin) + num(st.calMax)) / 2) : 2000);
+    if (f.wt) f.wt.value = ws.length ? ws[ws.length - 1].kg : '';
+    if (f.ht) f.ht.value = st.height ?? '';
+    if (f.age) f.age.value = st.age ?? '';
+    if (f.sex) f.sex.value = st.sex || 'male';
+    if (f.act) f.act.value = st.activity || 'light';
+    if (f.goal) f.goal.value = st.goal ?? '';
+    const tot = dayTotals(todayISO());
+    if (f.intake) f.intake.value = tot.hasCal ? Math.round(tot.cal) : (Number.isFinite(num(st.calMin)) ? Math.round((num(st.calMin) + num(st.calMax)) / 2) : 2000);
     f.dataset.init = '1';
   }
-  const W = num(f.wt.value), H = num(f.ht.value), A = num(f.age.value), I = num(f.intake.value), G = num(f.goal.value);
-  const factor = ACTIVITY[f.act.value][1];
+  const W = num(f.wt && f.wt.value), H = num(f.ht && f.ht.value), A = num(f.age && f.age.value), I = num(f.intake && f.intake.value), G = num(f.goal && f.goal.value);
+  const factor = (ACTIVITY[f.act ? f.act.value : ''] || ACTIVITY.light)[1];
   const ready = Number.isFinite(W) && Number.isFinite(H) && Number.isFinite(A) && A >= 15 && A <= 100 && Number.isFinite(I);
-  const bmrFor = w => 10 * w + 6.25 * H - 5 * A + (f.sex.value === 'male' ? 5 : -161);
+  const bmrFor = w => 10 * w + 6.25 * H - 5 * A + ((f.sex && f.sex.value) === 'male' ? 5 : -161);
   if (!ready) {
-    $('#dOut').innerHTML = `<div class="callout warn">${!Number.isFinite(A) ? 'Enter your age' : 'Fill in weight, height, age (15–100) and intake'} to see BMR, TDEE, deficit and the projected date.</div>`;
-    $('#dDays').innerHTML = '<p class="hint">Needs the inputs above.</p>';
+    const out = $('#dOut'), days = $('#dDays');
+    if (out) out.innerHTML = `<div class="callout warn">${!Number.isFinite(A) ? 'Enter your age' : 'Fill in weight, height, age (15–100) and intake'} to see BMR, TDEE, deficit and the projected date.</div>`;
+    if (days) days.innerHTML = '<p class="hint">Needs the inputs above.</p>';
     return;
   }
   const bmr = bmrFor(W), tdee = bmr * factor, def = tdee - I, perWk = def * 7 / 7700;
@@ -1161,7 +1210,7 @@ function renderDeficit() {
     return `<tr><td>${fmtDate(d)}</td><td class="n">${fmtN(t.cal)}${t.est ? '*' : ''}</td><td class="n">${fmtN(td)}</td><td class="n ${x > 0 ? 'down' : 'up'}">${fmtN(x)}</td></tr>`;
   }).join('')}</table><p class="hint">Uses that day's weight (or the last reading before it). Logged days may be partial, so these are estimates. * includes estimates.</p>` : '<p class="hint">No days with calories logged yet.</p>';
 }
-$('#dForm').addEventListener('input', e => {
+on('#dForm', 'input', e => {
   const f = $('#dForm'), st = S.settings;
   const map = { ht: 'height', age: 'age', goal: 'goal' };
   if (map[e.target.name]) { const v = num(e.target.value); st[map[e.target.name]] = Number.isFinite(v) ? v : null; save(); }
@@ -1170,7 +1219,7 @@ $('#dForm').addEventListener('input', e => {
   renderDeficit();
   if (e.target.name === 'goal') renderWeight();
 });
-$('#dForm').addEventListener('submit', e => e.preventDefault());
+on('#dForm', 'submit', e => e.preventDefault());
 
 /* ========== PEPTIDES ========== */
 let pSel = null, pEditId = null, pPepEditId = null;
