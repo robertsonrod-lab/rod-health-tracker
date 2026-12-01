@@ -63,6 +63,27 @@
     "disclaimer": "No human trial of the blend. Figures are commonly cited research-use only and depend on the vial ratio. A typical 80 mg vial is 50 mg GHK-Cu plus 10 mg each of BPC-157, TB-500 and KPV, but ratios vary by seller, so use the vial label. See also GHK-Cu, BPC-157, TB-500 and KPV. Not TGA or FDA approved."
   },
   {
+    "id": "klow-3ml",
+    "name": "KLOW (3 mL protocol)",
+    "aka": [
+      "KLOW 3 mL",
+      "KLOW 3 mL protocol",
+      "KLOW 3ml"
+    ],
+    "use": "Four-peptide repair blend of GHK-Cu, BPC-157, TB-500 and KPV, used for skin, tissue repair and recovery, with this protocol reconstituting the vial in 3 mL. GLOW is the three-peptide version without KPV.",
+    "vial": "Commonly 80 mg lyophilized (50 mg GHK-Cu + 10 mg each of BPC-157, TB-500 and KPV), reconstituted in 3 mL bacteriostatic water",
+    "vialMg": 80,
+    "waterMl": 3,
+    "mgPerMl": 26.67,
+    "typicalDose": 3.2,
+    "typicalDoseUnit": "mg",
+    "doseRange": "3.2 mg of the whole blend once daily (2 mg GHK-Cu + 400 mcg each of BPC-157, TB-500 and KPV), which is 0.12 mL or 12 units. Can be rounded down to 10 units (about 2.67 mg) for an even 30 injections per vial.",
+    "frequency": "Once daily. Cycle 2–3 months on, 1 month off.",
+    "evidence": "No human trial of the blend. Figures are commonly cited research-use only and depend on the vial ratio. This entry is the 3 mL reconstitution protocol (3.2 mg = 12 units). See also GHK-Cu, BPC-157, TB-500 and KPV, and the 2 mL KLOW entry. Not TGA or FDA approved.",
+    "route": "subcutaneous",
+    "disclaimer": "No human trial of the blend. Figures are commonly cited research-use only and depend on the vial ratio. This protocol uses an 80 mg vial (50 mg GHK-Cu plus 10 mg each of BPC-157, TB-500 and KPV) in 3 mL bacteriostatic water, at 3.2 mg daily (12 units), or 10 units for 30 even injections. Cycles are commonly 2–3 months on and 1 month off. Ratios vary by seller, so use the vial label. See also GHK-Cu, BPC-157, TB-500 and KPV. Not TGA or FDA approved."
+  },
+  {
     "id": "kcu",
     "name": "KCU",
     "aka": [
