@@ -87,3 +87,5 @@ label.check input{width:auto;min-height:0}
 #discList summary{cursor:pointer;color:var(--text);font-weight:600;padding:10px 4px;min-height:44px;display:flex;align-items:center}
 #discList details p{margin:0 4px 12px;font-size:14px;color:var(--muted)}
 #discIntro{margin-bottom:12px}
+#wLost .seg{margin-top:8px}
+#wLostBasis button{font-size:12px;padding:6px 8px;min-height:36px}

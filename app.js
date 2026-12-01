@@ -60,7 +60,7 @@ function daysBetween(a, b) {
 function emptyState() {
   return {
     version: 1,
-    settings: { goal: null, height: null, age: null, sex: 'male', activity: 'light', calMin: 1900, calMax: 2100, protein: 150, bandLow: null, bandHigh: null },
+    settings: { goal: null, height: null, age: null, sex: 'male', activity: 'light', calMin: 1900, calMax: 2100, protein: 150, bandLow: null, bandHigh: null, lostBasis: 'peak' },
     weights: [], food: [], foods: [], dayNotes: {}, peptides: [], doses: [], schedule: [], health: [], profile: [], importedCodes: [],
   };
 }
@@ -146,27 +146,43 @@ function weightSummary(ws, entry) {
 }
 function avg(arr) { return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : NaN; }
 
+function lostBasis() { return S.settings.lostBasis === 'start' ? 'start' : 'peak'; }
 function renderWeight() {
   const ws = sortedWeights();
   const g = S.settings.goal;
-  const m = $('#wMetrics');
+  const m = $('#wMetrics'); if (!m) return;
+  const chart = $('#wChart'), trend = $('#wTrend'), mondays = $('#wMondays'), table = $('#wTable');
   if (!ws.length) {
     m.innerHTML = metric('—', 'Latest', 'Add your first weight below') + metric(g ? g + ' kg' : '—', 'Goal');
-    $('#wChart').innerHTML = '<p class="hint">Your chart appears after the first reading.</p>';
-    $('#wTrend').innerHTML = '<h2>Trend</h2><p class="hint">Not enough readings yet.</p>';
-    $('#wMondays').innerHTML = '<p class="hint">No Monday readings yet.</p>';
-    $('#wTable').innerHTML = '<p class="hint">No readings yet.</p>';
+    if (chart) chart.innerHTML = '<p class="hint">Your chart appears after the first reading.</p>';
+    if (trend) trend.innerHTML = '<h2>Trend</h2><p class="hint">Not enough readings yet.</p>';
+    if (mondays) mondays.innerHTML = '<p class="hint">No Monday readings yet.</p>';
+    if (table) table.innerHTML = '<p class="hint">No readings yet.</p>';
     return;
   }
   const latest = ws[ws.length - 1], first = ws[0];
   const low = ws.reduce((a, b) => (b.kg < a.kg ? b : a));
   const peak = ws.reduce((a, b) => (b.kg > a.kg ? b : a));
-  const lost = first.kg - latest.kg;
+  const basis = lostBasis();
+  const ref = basis === 'start' ? first : peak;
+  const lost = ref.kg - latest.kg;
+  const lostTone = lost > 0 ? 'good' : lost < 0 ? 'warn' : '';
+  const lostVal = (lost >= 0 ? '' : '+') + kg(Math.abs(lost)) + ' kg';
+  const lostLabel = lost >= 0 ? 'Total lost' : 'Total gained';
+  const lostDetail = `from ${basis} ${kg(ref.kg)} kg, ${fmtDate(ref.date)}`;
   m.innerHTML =
     metric(kg(latest.kg) + ' kg', 'Latest', fmtDate(latest.date)) +
     metric(g ? (latest.kg > g ? kg(latest.kg - g) + ' kg' : 'Reached!') : 'Set goal', g ? `To goal (${g} kg)` : 'Goal (More tab)', '', g && latest.kg <= g ? 'good' : '') +
     metric(kg(low.kg) + ' kg', 'Lowest', fmtDate(low.date), 'good') +
-    metric((lost >= 0 ? '' : '+') + kg(Math.abs(lost)) + ' kg', lost >= 0 ? 'Total lost' : 'Total gained', `From ${kg(first.kg)} on ${fmtDate(first.date)}`, lost > 0 ? 'good' : lost < 0 ? 'warn' : '');
+    `<div class="metric ${lostTone}" id="wLost">
+      <div class="v">${esc(lostVal)}</div>
+      <div class="l">${esc(lostLabel)}</div>
+      <div class="d">${esc(lostDetail)}</div>
+      <div class="seg" id="wLostBasis" role="group" aria-label="Total lost from peak or start">
+        <button type="button" data-basis="peak"${basis === 'peak' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>From peak</button>
+        <button type="button" data-basis="start"${basis === 'start' ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>From start</button>
+      </div>
+    </div>`;
 
   // Chart
   let pts = ws;
@@ -235,9 +251,18 @@ function weightChart(pts, low) {
   return s + '</svg>';
 }
 
-$('#wRange').addEventListener('click', e => {
+on('#wRange', 'click', e => {
   const b = e.target.closest('button'); if (!b) return;
   wRange = b.dataset.r; $$('#wRange button').forEach(x => x.classList.toggle('on', x === b)); renderWeight();
+});
+on('#wMetrics', 'click', e => {
+  const b = e.target.closest('#wLostBasis button, [data-basis]');
+  if (!b || !b.dataset.basis) return;
+  const basis = b.dataset.basis === 'start' ? 'start' : 'peak';
+  if (S.settings.lostBasis === basis) return;
+  S.settings.lostBasis = basis;
+  save();
+  renderWeight();
 });
 function resetWeightForm() {
   wEditId = null; const f = $('#wForm'); f.reset(); f.date.value = todayISO();
@@ -1087,7 +1112,7 @@ on('#pasteItems', 'input', e => {
 $('#pasteSave').addEventListener('click', () => { if (pasteParsed) applyCode(pasteParsed, $('#pasteTarget').value || null); });
 $('#pasteCancel').addEventListener('click', () => { $('#pastePanel').hidden = true; pasteParsed = null; if ($('#pasteItems')) $('#pasteItems').innerHTML = ''; });
 window.HB = { parseHB, makeHB };
-window.HT = { scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, syringeFillOf, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get state() { return S; } };
+window.HT = { lostBasis,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, syringeFillOf, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get state() { return S; } };
 
 /* ========== DEFICIT ========== */
 function weightOn(iso) {
