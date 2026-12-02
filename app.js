@@ -60,7 +60,7 @@ function daysBetween(a, b) {
 function emptyState() {
   return {
     version: 1,
-    settings: { goal: null, height: null, age: null, sex: 'male', activity: 'light', calMin: 1900, calMax: 2100, protein: 150, bandLow: null, bandHigh: null, lostBasis: 'peak' },
+    settings: { goal: null, height: null, age: null, sex: 'male', activity: 'light', calMin: 1900, calMax: 2100, protein: 150, bandLow: null, bandHigh: null, lostBasis: 'peak', syringeLast: {} },
     weights: [], food: [], foods: [], dayNotes: {}, peptides: [], doses: [], schedule: [], health: [], profile: [], importedCodes: [],
   };
 }
@@ -68,6 +68,7 @@ function normalise(s) {
   const base = emptyState();
   const out = Object.assign(base, s || {});
   out.settings = Object.assign(emptyState().settings, (s && s.settings) || {});
+  if (!out.settings.syringeLast || typeof out.settings.syringeLast !== 'object' || Array.isArray(out.settings.syringeLast)) out.settings.syringeLast = {};
   for (const k of ['weights', 'food', 'foods', 'peptides', 'doses', 'schedule', 'health', 'profile', 'importedCodes']) if (!Array.isArray(out[k])) out[k] = [];
   if (!out.dayNotes || typeof out.dayNotes !== 'object') out.dayNotes = {};
   for (const k of ['weights', 'food', 'foods', 'peptides', 'doses', 'health', 'profile']) out[k].forEach(x => { if (!x.id) x.id = uid(); });
@@ -1129,7 +1130,7 @@ on('#pasteItems', 'input', e => {
 $('#pasteSave').addEventListener('click', () => { if (pasteParsed) applyCode(pasteParsed, $('#pasteTarget').value || null); });
 $('#pasteCancel').addEventListener('click', () => { $('#pastePanel').hidden = true; pasteParsed = null; if ($('#pasteItems')) $('#pasteItems').innerHTML = ''; });
 window.HB = { parseHB, makeHB };
-window.HT = { lostBasis, lastWeightByDay, sma7At, weightTrendDeficit, renderDeficitTrend,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, syringeFillOf, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get state() { return S; } };
+window.HT = { lostBasis, lastWeightByDay, sma7At, weightTrendDeficit, renderDeficitTrend,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, applySyringeLastOrTypical, syringeFillOf, syringeLastOf, persistSyringeLast, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get syringeLast() { return S.settings.syringeLast; }, get state() { return S; } };
 
 /* ========== DEFICIT ========== */
 function weightOn(iso) {
@@ -1550,6 +1551,62 @@ function updateSyringeNote(p) {
   const fill = syringeFillOf(p);
   note.textContent = fill.nasal ? 'Usually used as a nasal spray, not drawn in a syringe.' : '';
 }
+function syringeLastOf(id) {
+  const map = S.settings && S.settings.syringeLast;
+  if (!id || !map || typeof map !== 'object') return null;
+  const rec = map[id];
+  return rec && typeof rec === 'object' ? rec : null;
+}
+function fmtLastUsed(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const time = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+  return date === todayISO() ? `today, ${time}` : `${fmtDate(date)}, ${time}`;
+}
+function fmtUnits(u) {
+  if (!Number.isFinite(u)) return '';
+  const n = Math.round(u * 10) / 10;
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+function syringeLastFromForm(f, units) {
+  if (!f) return null;
+  const vialMg = num(f.vialMg.value), waterMl = num(f.water.value), dose = num(f.dose.value);
+  if (!(vialMg > 0) || !(waterMl > 0) || !(dose > 0)) return null;
+  const rec = {
+    vialMg, waterMl, dose,
+    doseUnit: f.unit.value === 'mcg' ? 'mcg' : 'mg',
+    updatedAt: new Date().toISOString(),
+  };
+  if (Number.isFinite(units)) rec.units = r2(units);
+  return rec;
+}
+function persistSyringeLast() {
+  const f = $('#sForm'); if (!f || !sSel) return;
+  const vialMg = num(f.vialMg.value), water = num(f.water.value);
+  const doseMg = num(f.dose.value) / (f.unit.value === 'mcg' ? 1000 : 1);
+  const conc = vialMg / water, vol = doseMg / conc, units = vol * 100;
+  const rec = syringeLastFromForm(f, units);
+  if (!rec) return;
+  if (!S.settings.syringeLast || typeof S.settings.syringeLast !== 'object') S.settings.syringeLast = {};
+  S.settings.syringeLast[sSel] = rec;
+  save();
+  renderSyringeLastHint(allPeptides().find(x => x.id === sSel));
+}
+function clearSyringeLast(id) {
+  if (!id || !S.settings.syringeLast) return;
+  delete S.settings.syringeLast[id];
+  save();
+}
+function renderSyringeLastHint(p) {
+  const el = $('#sLastHint'); if (!el) return;
+  const last = p && syringeLastOf(p.id);
+  const when = last && fmtLastUsed(last.updatedAt);
+  let html = when ? `Last used ${esc(when)}` : '';
+  if (last) html += `${html ? ' · ' : ''}<button type="button" class="linkish" id="sResetTypical">Reset to typical</button>`;
+  el.innerHTML = html;
+}
 function applySyringePep(p) {
   const f = $('#sForm'); if (!f || !p) return;
   const fill = syringeFillOf(p);
@@ -1562,7 +1619,25 @@ function applySyringePep(p) {
     f.unit.value = fill.unit;
   }
   updateSyringeNote(p);
+  renderSyringeLastHint(p);
   calcSyringe();
+}
+function applySyringeLastOrTypical(p) {
+  const f = $('#sForm'); if (!f || !p) return;
+  const last = syringeLastOf(p.id);
+  if (last && last.vialMg > 0) {
+    f.vialMg.value = last.vialMg;
+    f.water.value = last.waterMl > 0 ? last.waterMl : 1;
+    if (last.dose > 0) {
+      f.dose.value = last.dose;
+      f.unit.value = last.doseUnit === 'mcg' ? 'mcg' : 'mg';
+    }
+    updateSyringeNote(p);
+    renderSyringeLastHint(p);
+    calcSyringe();
+    return;
+  }
+  applySyringePep(p);
 }
 function renderSyringe() {
   const f = $('#sForm'); if (!f) return;
@@ -1580,8 +1655,8 @@ function renderSyringe() {
       const first = !sFilled;
       sSel = pick.id;
       sel.value = pick.id;
-      if (first) { applySyringePep(pick); sFilled = true; }
-      else updateSyringeNote(pick);
+      if (first) { applySyringeLastOrTypical(pick); sFilled = true; }
+      else { updateSyringeNote(pick); renderSyringeLastHint(pick); }
     }
   } else {
     /* Older cached HTML still has the preset buttons; keep that path working. */
@@ -1638,11 +1713,66 @@ function syringeSVG(cap, units) {
 on('#sPep', 'change', e => {
   sSel = e.target.value;
   const p = allPeptides().find(x => x.id === sSel);
-  if (p) applySyringePep(p);
+  if (p) applySyringeLastOrTypical(p);
 });
-on('#sForm', 'input', calcSyringe);
-on('#sForm', 'change', calcSyringe);
+function onSyringeFieldEdit(e) {
+  calcSyringe();
+  const name = e.target && e.target.name;
+  if (name && ['vialMg', 'water', 'dose', 'unit'].includes(name)) persistSyringeLast();
+}
+on('#sForm', 'input', onSyringeFieldEdit);
+on('#sForm', 'change', onSyringeFieldEdit);
 on('#sForm', 'submit', e => e.preventDefault());
+on('#sLastHint', 'click', e => {
+  if (!e.target.closest('#sResetTypical')) return;
+  const p = allPeptides().find(x => x.id === sSel);
+  if (!p) return;
+  clearSyringeLast(p.id);
+  applySyringePep(p);
+});
+let sUndoId = null;
+function logSyringeDose() {
+  const f = $('#sForm'); if (!f) return;
+  const p0 = allPeptides().find(x => x.id === sSel) || curPep();
+  const p = ensurePersonalPep(p0); if (!p) { toast('Pick a peptide first.'); return; }
+  sSel = p.id; pSel = p.id;
+  const doseVal = num(f.dose.value);
+  const unit = f.unit.value === 'mcg' ? 'mcg' : 'mg';
+  const mg = doseVal / (unit === 'mcg' ? 1000 : 1);
+  if (!Number.isFinite(mg) || mg <= 0) { toast('Enter a dose to log.'); return; }
+  const vialMg = num(f.vialMg.value), water = num(f.water.value);
+  const conc = vialMg / water, vol = mg / conc, units = vol * 100;
+  const rec = { id: uid(), peptideId: p.id, date: todayISO(), time: nowTime(), mg: Math.round(mg * 10000) / 10000, note: '' };
+  S.doses.push(rec);
+  const last = syringeLastFromForm(f, units);
+  if (last) {
+    if (!S.settings.syringeLast || typeof S.settings.syringeLast !== 'object') S.settings.syringeLast = {};
+    S.settings.syringeLast[p.id] = last;
+  }
+  if (!save()) return;
+  sUndoId = rec.id;
+  renderAll();
+  const doseTxt = unit === 'mcg' ? `${doseVal} mcg` : `${r2(mg)} mg`;
+  const unitsTxt = Number.isFinite(units) && units > 0 ? ` ${fmtUnits(units)} units` : '';
+  const msg = `Logged ${doseTxt} ${p.name}${unitsTxt}`;
+  const el = $('#sLogMsg');
+  if (el) { el.hidden = false; el.innerHTML = `${esc(msg)} <button type="button" class="linkish" id="sUndoLog">Undo</button>`; }
+  renderSyringeLastHint(allPeptides().find(x => x.id === p.id) || p);
+  toast(msg);
+}
+function undoSyringeLog() {
+  if (!sUndoId) return;
+  const id = sUndoId; sUndoId = null;
+  const d = S.doses.find(x => x.id === id);
+  if (!d) { const el = $('#sLogMsg'); if (el) { el.hidden = false; el.textContent = 'Already removed.'; } toast('Already removed.'); return; }
+  S.doses = S.doses.filter(x => x.id !== id);
+  save();
+  renderAll();
+  const el = $('#sLogMsg'); if (el) { el.hidden = false; el.textContent = 'Dose removed.'; }
+  toast('Dose removed');
+}
+on('#sLogBtn', 'click', logSyringeDose);
+on('#sLogMsg', 'click', e => { if (e.target.closest('#sUndoLog')) undoSyringeLog(); });
 
 /* ========== MORE: health log, profile, targets, backup ========== */
 let hEditId = null;
@@ -1697,7 +1827,10 @@ function importData(obj) {
     S.importedCodes = Array.from(new Set(S.importedCodes.concat(inc.importedCodes))).slice(-200);
     const sk = new Set(S.schedule.map(s => s.peptideId + s.date)); inc.schedule.forEach(s => { if (!sk.has(s.peptideId + s.date)) S.schedule.push(s); });
     S.dayNotes = Object.assign({}, S.dayNotes, inc.dayNotes);
-    for (const [k, v] of Object.entries(inc.settings)) if (v !== null && v !== undefined && (S.settings[k] === null || S.settings[k] === undefined)) S.settings[k] = v;
+    for (const [k, v] of Object.entries(inc.settings)) if (k !== 'syringeLast' && v !== null && v !== undefined && (S.settings[k] === null || S.settings[k] === undefined)) S.settings[k] = v;
+    if (inc.settings.syringeLast && typeof inc.settings.syringeLast === 'object' && !Array.isArray(inc.settings.syringeLast)) {
+      S.settings.syringeLast = Object.assign({}, S.settings.syringeLast || {}, inc.settings.syringeLast);
+    }
   }
 }
 $('#importFile').addEventListener('change', async e => {

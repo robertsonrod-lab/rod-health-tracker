@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -232,6 +232,11 @@
           <option value="50">U-100 0.5 mL (50 units)</option>
           <option value="30">U-100 0.3 mL (30 units)</option></select></label>
       </div>
+      <p class="hint" id="sLastHint"></p>
+      <div class="row">
+        <button class="btn primary" type="button" id="sLogBtn">Log dose</button>
+      </div>
+      <p class="hint" id="sLogMsg"></p>
     </form>
     <div class="card"><div class="metrics" id="sMetrics"></div><div id="sDraw"></div><div id="sWarn"></div>
       <p class="hint">Premixed 10 mg/mL: 1 mg is 0.1 mL (10 units); 2 mg is 0.2 mL (20 units).</p></div>
@@ -299,6 +304,6 @@
   <button data-tab="more"><span>☰</span>More</button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
