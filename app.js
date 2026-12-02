@@ -145,6 +145,16 @@ function weightSummary(ws, entry) {
   return parts.join(' ');
 }
 function avg(arr) { return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : NaN; }
+function lastWeightByDay(ws) {
+  const byDate = new Map();
+  for (const w of (ws || sortedWeights())) byDate.set(w.date, w);
+  return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+}
+function sma7At(daily, date) {
+  const start = addDays(date, -6);
+  const vals = daily.filter(w => w.date >= start && w.date <= date).map(w => w.kg);
+  return vals.length ? avg(vals) : NaN;
+}
 
 function lostBasis() { return S.settings.lostBasis === 'start' ? 'start' : 'peak'; }
 function renderWeight() {
@@ -219,7 +229,9 @@ function renderWeight() {
 
 function weightChart(pts, low) {
   const g = S.settings.goal, bl = num(S.settings.bandLow), bh = num(S.settings.bandHigh);
-  const vals = pts.map(p => p.kg);
+  const daily = lastWeightByDay();
+  const smas = pts.map(p => sma7At(daily, p.date));
+  const vals = pts.map(p => p.kg).concat(smas.filter(Number.isFinite));
   let lo = Math.min(...vals), hi = Math.max(...vals);
   if (g) { lo = Math.min(lo, g); hi = Math.max(hi, g); }
   if (Number.isFinite(bl) && Number.isFinite(bh) && wRange === 'all') lo = Math.min(lo, bl);
@@ -228,7 +240,7 @@ function weightChart(pts, low) {
   const n = pts.length;
   const x = i => n === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (n - 1);
   const y = v => T + ((hi - v) * (H - T - B)) / (hi - lo);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight chart">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight chart with 7-day SMA">`;
   // grid
   const step = hi - lo > 4 ? 1 : 0.5;
   for (let v = lo; v <= hi + 1e-9; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--border)" stroke-width="1"/><text x="${L - 4}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
@@ -237,18 +249,23 @@ function weightChart(pts, low) {
     if (bot > top) s += `<rect x="${L}" y="${top}" width="${W - L - R}" height="${bot - top}" style="fill:var(--band)" opacity=".25"/>`;
   }
   if (g) s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" style="stroke:var(--goal)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W - R}" y="${y(g) - 4}" text-anchor="end" style="fill:var(--goal)">Goal ${g}</text>`;
-  s += `<polyline fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-linejoin="round" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.kg).toFixed(1)}`).join(' ')}"/>`;
+  const smaPts = pts.map((p, i) => Number.isFinite(smas[i]) ? `${x(i).toFixed(1)},${y(smas[i]).toFixed(1)}` : null).filter(Boolean);
+  if (smaPts.length) s += `<polyline fill="none" class="sma-line" style="stroke:var(--sma)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" points="${smaPts.join(' ')}"/>`;
+  s += `<polyline fill="none" class="weight-line" style="stroke:var(--accent)" stroke-width="2" stroke-linejoin="round" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.kg).toFixed(1)}`).join(' ')}"/>`;
   const labelEvery = Math.max(1, Math.ceil(n / 12));
   pts.forEach((p, i) => {
     const isLow = low && p.id === low.id;
-    s += `<circle cx="${x(i)}" cy="${y(p.kg)}" r="${isLow ? 4.5 : 3}" style="fill:${isLow ? 'var(--good)' : 'var(--accent)'}"><title>${fmtDate(p.date)}: ${kg(p.kg)} kg</title></circle>`;
+    const tip = `${fmtDate(p.date)}: ${kg(p.kg)} kg` + (Number.isFinite(smas[i]) ? ` · 7-day SMA ${kg(r2(smas[i]))} kg` : '');
+    s += `<circle cx="${x(i)}" cy="${y(p.kg)}" r="${isLow ? 4.5 : 3}" style="fill:${isLow ? 'var(--good)' : 'var(--accent)'}"><title>${tip}</title></circle>`;
     if (n <= 16) s += `<text x="${x(i)}" y="${y(p.kg) - 7}" text-anchor="middle" style="fill:var(--text)" font-size="9">${kg(p.kg)}</text>`;
     if (i % labelEvery === 0 || i === n - 1) {
       const dp = dParts(p.date);
       s += `<text transform="translate(${x(i)},${H - B + 10}) rotate(-50)" text-anchor="end" font-size="9">${dp.wd} ${dp.d} ${MONTHS[dp.m - 1]}</text>`;
     }
   });
-  return s + '</svg>';
+  s += '</svg>';
+  s += `<div class="chart-legend"><span class="lg"><span class="lg-swatch lg-weight"></span> Weight</span><span class="lg"><span class="lg-swatch lg-sma"></span> 7-day SMA</span></div>`;
+  return s;
 }
 
 on('#wRange', 'click', e => {
@@ -1112,7 +1129,7 @@ on('#pasteItems', 'input', e => {
 $('#pasteSave').addEventListener('click', () => { if (pasteParsed) applyCode(pasteParsed, $('#pasteTarget').value || null); });
 $('#pasteCancel').addEventListener('click', () => { $('#pastePanel').hidden = true; pasteParsed = null; if ($('#pasteItems')) $('#pasteItems').innerHTML = ''; });
 window.HB = { parseHB, makeHB };
-window.HT = { lostBasis, weightTrendDeficit, renderDeficitTrend,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, syringeFillOf, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get state() { return S; } };
+window.HT = { lostBasis, lastWeightByDay, sma7At, weightTrendDeficit, renderDeficitTrend,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, syringeFillOf, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get state() { return S; } };
 
 /* ========== DEFICIT ========== */
 function weightOn(iso) {

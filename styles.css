@@ -1,6 +1,6 @@
-:root{--bg:#f4f7f7;--card:#fff;--text:#13201f;--muted:#5b6b69;--border:#d8e1e0;--accent:#0f766e;--accent2:#14b8a6;--good:#15803d;--warn:#b45309;--bad:#b91c1c;--goal:#16a34a;--band:#e9ae47;--input:#fff;color-scheme:light}
-:root[data-theme=dark]{--bg:#0b1214;--card:#141e20;--text:#e6efee;--muted:#93a5a3;--border:#263537;--accent:#2dd4bf;--accent2:#14b8a6;--good:#4ade80;--warn:#fbbf24;--bad:#f87171;--goal:#4ade80;--band:#e9ae47;--input:#0f181a;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1214;--card:#141e20;--text:#e6efee;--muted:#93a5a3;--border:#263537;--accent:#2dd4bf;--good:#4ade80;--warn:#fbbf24;--bad:#f87171;--goal:#4ade80;--input:#0f181a;color-scheme:dark}}
+:root{--bg:#f4f7f7;--card:#fff;--text:#13201f;--muted:#5b6b69;--border:#d8e1e0;--accent:#0f766e;--accent2:#14b8a6;--good:#15803d;--warn:#b45309;--bad:#b91c1c;--goal:#16a34a;--band:#e9ae47;--sma:#4f46e5;--input:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#0b1214;--card:#141e20;--text:#e6efee;--muted:#93a5a3;--border:#263537;--accent:#2dd4bf;--accent2:#14b8a6;--good:#4ade80;--warn:#fbbf24;--bad:#f87171;--goal:#4ade80;--band:#e9ae47;--sma:#a78bfa;--input:#0f181a;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1214;--card:#141e20;--text:#e6efee;--muted:#93a5a3;--border:#263537;--accent:#2dd4bf;--good:#4ade80;--warn:#fbbf24;--bad:#f87171;--goal:#4ade80;--sma:#a78bfa;--input:#0f181a;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--accent);color:#fff}
@@ -41,6 +41,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .up{color:var(--warn)}.down{color:var(--good)}.low{color:var(--good);font-weight:700}
 .chart svg{width:100%;height:auto;display:block}
 .chart text{fill:var(--muted);font-size:10px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:8px;font-size:12px;color:var(--muted)}
+.chart-legend .lg{display:inline-flex;align-items:center;gap:6px}
+.lg-swatch{width:18px;height:0;border-top:3px solid var(--accent);display:inline-block;border-radius:1px}
+.lg-sma{border-top:2px dashed var(--sma)}
 .seg{display:flex;gap:6px;margin-top:8px}
 .seg button{flex:1;font:inherit;font-size:14px;padding:8px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text)}
 .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
