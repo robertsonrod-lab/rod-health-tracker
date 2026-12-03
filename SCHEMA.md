@@ -7,7 +7,7 @@ Exported from More → Export backup, loaded with More → Import data.
 {
   "version": 1,
   "settings": { "goal": kg|null, "height": cm|null, "age": n|null, "sex": "male"|"female", "activity": "sedentary|light|moderate|very|extra",
-                "calMin": n, "calMax": n, "protein": g, "bandLow": kg|null, "bandHigh": kg|null, "lostBasis": "peak"|"start",
+                "calMin": n, "calMax": n, "protein": g, "bandLow": kg|null, "bandHigh": kg|null, "lostBasis": "peak"|"start", "targetBmi": n,
                 "syringeLast": { "<peptideId>": { "vialMg": n, "waterMl": n, "dose": n, "doseUnit": "mg"|"mcg", "units"?: n, "updatedAt": iso } } },
   "weights":  [ { "id", "date": "YYYY-MM-DD", "kg": n } ],                       // one per date; latest re-weigh wins
   "food":     [ { "id", "date", "time"?: "HH:MM", "item", "cal": n|null, "protein": g|null,

@@ -60,7 +60,7 @@ function daysBetween(a, b) {
 function emptyState() {
   return {
     version: 1,
-    settings: { goal: null, height: null, age: null, sex: 'male', activity: 'light', calMin: 1900, calMax: 2100, protein: 150, bandLow: null, bandHigh: null, lostBasis: 'peak', syringeLast: {} },
+    settings: { goal: null, height: null, age: null, sex: 'male', activity: 'light', calMin: 1900, calMax: 2100, protein: 150, bandLow: null, bandHigh: null, lostBasis: 'peak', targetBmi: 25, syringeLast: {} },
     weights: [], food: [], foods: [], dayNotes: {}, peptides: [], doses: [], schedule: [], health: [], profile: [], importedCodes: [],
   };
 }
@@ -69,6 +69,7 @@ function normalise(s) {
   const out = Object.assign(base, s || {});
   out.settings = Object.assign(emptyState().settings, (s && s.settings) || {});
   if (!out.settings.syringeLast || typeof out.settings.syringeLast !== 'object' || Array.isArray(out.settings.syringeLast)) out.settings.syringeLast = {};
+  if (!Number.isFinite(num(out.settings.targetBmi))) out.settings.targetBmi = 25;
   for (const k of ['weights', 'food', 'foods', 'peptides', 'doses', 'schedule', 'health', 'profile', 'importedCodes']) if (!Array.isArray(out[k])) out[k] = [];
   if (!out.dayNotes || typeof out.dayNotes !== 'object') out.dayNotes = {};
   for (const k of ['weights', 'food', 'foods', 'peptides', 'doses', 'health', 'profile']) out[k].forEach(x => { if (!x.id) x.id = uid(); });
@@ -157,6 +158,94 @@ function sma7At(daily, date) {
   return vals.length ? avg(vals) : NaN;
 }
 
+const BMI_BANDS = [
+  { id: 'underweight', label: 'Underweight', lo: 0, hi: 18.5, range: 'below 18.5' },
+  { id: 'normal', label: 'Normal', lo: 18.5, hi: 25, range: '18.5–24.9' },
+  { id: 'overweight', label: 'Overweight', lo: 25, hi: 30, range: '25–29.9' },
+  { id: 'obese', label: 'Obese', lo: 30, hi: Infinity, range: '30+' },
+];
+function heightM2(cm) { return (cm / 100) * (cm / 100); }
+function bmiOf(kg, cm) { return kg / heightM2(cm); }
+function kgAtBmi(bmi, cm) { return bmi * heightM2(cm); }
+function bmiCategory(bmi) {
+  if (!Number.isFinite(bmi) || bmi <= 0) return null;
+  if (bmi < 18.5) return 'underweight';
+  if (bmi < 25) return 'normal';
+  if (bmi < 30) return 'overweight';
+  return 'obese';
+}
+function kg1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+function bmi1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+function bandKgLabel(cm, lo, hi) {
+  if (lo === 0) return `below ${kg1(kgAtBmi(hi, cm))} kg`;
+  if (!Number.isFinite(hi) || hi === Infinity) return `${kg1(kgAtBmi(lo, cm))} kg and over`;
+  return `${kg1(kgAtBmi(lo, cm))}–${kg1(kgAtBmi(hi, cm))} kg`;
+}
+function storedTargetBmi() {
+  const v = num(S.settings.targetBmi);
+  return Number.isFinite(v) && v > 0 ? v : 25;
+}
+
+function renderBmi() {
+  const metricsEl = $('#bmiMetrics'), bandsEl = $('#bmiBands'), actionsEl = $('#bmiActions');
+  if (!metricsEl || !bandsEl) return;
+  const htEl = $('#bmiHt'), tEl = $('#bmiTarget');
+  const st = S.settings;
+  if (htEl && document.activeElement !== htEl) htEl.value = st.height ?? '';
+  if (tEl && document.activeElement !== tEl) tEl.value = storedTargetBmi();
+  const daily = lastWeightByDay();
+  const latest = daily.length ? daily[daily.length - 1] : null;
+  const H = num(st.height);
+  const hasH = Number.isFinite(H) && H > 0;
+  const T = storedTargetBmi();
+  const targetKg = hasH ? Math.round(kgAtBmi(T, H) * 10) / 10 : NaN;
+  const curKg = latest ? latest.kg : NaN;
+  const curBmi = hasH && Number.isFinite(curKg) ? bmiOf(curKg, H) : NaN;
+  const thresh25 = hasH ? Math.round(kgAtBmi(25, H) * 10) / 10 : NaN;
+  // A target of BMI 25 is the top of the healthy range (the 81.9 kg mark at 181 cm).
+  const tgtCat = hasH && Number.isFinite(targetKg)
+    ? (targetKg === thresh25 ? 'normal' : bmiCategory(bmiOf(targetKg, H)))
+    : (Number.isFinite(T) ? (Math.abs(T - 25) < 0.05 ? 'normal' : bmiCategory(T)) : null);
+  const curCat = Number.isFinite(curBmi) ? bmiCategory(curBmi) : null;
+  let toGoTxt = '—', toGoLabel = 'To target', toGoTone = '', toGoDetail = Number.isFinite(targetKg) ? `BMI ${bmi1(T)} · ${kg1(targetKg)} kg` : '';
+  if (Number.isFinite(curKg) && Number.isFinite(targetKg)) {
+    const diff = Math.round((curKg - targetKg) * 10) / 10;
+    if (diff > 0) { toGoTxt = kg1(diff) + ' kg'; toGoLabel = 'To go'; }
+    else { toGoTxt = 'Reached'; toGoLabel = 'At or below target'; toGoTone = 'good'; }
+  }
+  const curVal = latest ? kg(latest.kg) + ' kg' : '—';
+  const curDetail = latest ? fmtDate(latest.date, true) : 'Add a weigh-in';
+  const bmiVal = Number.isFinite(curBmi) ? bmi1(curBmi) : '—';
+  const bmiDetail = curCat ? BMI_BANDS.find(b => b.id === curCat).label : (hasH ? '' : 'Enter your height');
+  const bmiTone = curCat === 'normal' ? 'good' : (curCat === 'underweight' || curCat === 'overweight' ? 'warn' : curCat === 'obese' ? 'bad' : '');
+  metricsEl.innerHTML =
+    metric(curVal, 'Current weight', curDetail) +
+    metric(Number.isFinite(targetKg) ? kg1(targetKg) + ' kg' : '—', 'Target weight', hasH ? `For BMI ${bmi1(T)}` : 'Needs height') +
+    metric(toGoTxt, toGoLabel, toGoDetail, toGoTone) +
+    metric(bmiVal, 'Current BMI', bmiDetail, bmiTone);
+  if (!hasH) {
+    bandsEl.innerHTML = '<p class="hint">Enter your height to see BMI category bands in kilos.</p>';
+  } else {
+    const hint = Number.isFinite(T) && Math.abs(T - 25) < 0.05
+      ? `<p class="hint">${kg1(kgAtBmi(25, H))} kg is the BMI 25 threshold, at the top of the healthy range.</p>`
+      : '';
+    bandsEl.innerHTML = BMI_BANDS.map(b => {
+      const onCur = curCat === b.id;
+      const onTgt = tgtCat === b.id;
+      const marks = [onCur ? '<span class="tag current">Current</span>' : '', onTgt ? '<span class="tag target">Target</span>' : ''].filter(Boolean).join('');
+      const cls = `bmi-band${onCur ? ' on-current' : ''}${onTgt ? ' on-target' : ''}`;
+      return `<div class="${cls}" data-band="${b.id}"><div class="bmi-top"><div><div class="bmi-name">${esc(b.label)}</div><div class="bmi-kg">BMI ${esc(b.range)} · ${esc(bandKgLabel(H, b.lo, b.hi))}</div></div><div class="bmi-marks">${marks}</div></div></div>`;
+    }).join('') + hint;
+  }
+  if (actionsEl) {
+    const canSet = Number.isFinite(targetKg);
+    const already = canSet && num(st.goal) === targetKg;
+    actionsEl.innerHTML = canSet
+      ? `<button class="btn" type="button" id="bmiSetGoal" data-kg="${targetKg}"${already ? ' disabled' : ''}>${already ? `Goal is already ${kg1(targetKg)} kg` : `Set ${kg1(targetKg)} kg as goal weight`}</button>`
+      : '';
+  }
+}
+
 function lostBasis() { return S.settings.lostBasis === 'start' ? 'start' : 'peak'; }
 function renderWeight() {
   const ws = sortedWeights();
@@ -169,6 +258,7 @@ function renderWeight() {
     if (trend) trend.innerHTML = '<h2>Trend</h2><p class="hint">Not enough readings yet.</p>';
     if (mondays) mondays.innerHTML = '<p class="hint">No Monday readings yet.</p>';
     if (table) table.innerHTML = '<p class="hint">No readings yet.</p>';
+    renderBmi();
     return;
   }
   const latest = ws[ws.length - 1], first = ws[0];
@@ -226,6 +316,7 @@ function renderWeight() {
     return `<tr><td>${fmtDate(w.date)}</td><td class="n ${isLow ? 'low' : ''}">${kg(w.kg)}${isLow ? ' (low)' : ''}</td><td class="n ${ch === null ? '' : ch < 0 ? 'down' : ch > 0 ? 'up' : ''}">${ch === null ? 'Start' : signed(ch)}</td>
       <td class="n"><button class="btn sm" data-wedit="${w.id}">Edit</button> <button class="btn sm danger" data-wdel="${w.id}">✕</button></td></tr>`;
   }).reverse().join('')}</table>`;
+  renderBmi();
 }
 
 function weightChart(pts, low) {
@@ -272,6 +363,36 @@ function weightChart(pts, low) {
 on('#wRange', 'click', e => {
   const b = e.target.closest('button'); if (!b) return;
   wRange = b.dataset.r; $$('#wRange button').forEach(x => x.classList.toggle('on', x === b)); renderWeight();
+});
+on('#bmiHt', 'input', () => {
+  const v = num($('#bmiHt').value);
+  S.settings.height = Number.isFinite(v) ? v : null;
+  save();
+  const f = $('#dForm');
+  if (f && f.ht && document.activeElement !== f.ht) f.ht.value = S.settings.height ?? '';
+  renderBmi();
+  if (f && f.dataset.init) renderDeficit();
+});
+on('#bmiTarget', 'input', () => {
+  const v = num($('#bmiTarget').value);
+  S.settings.targetBmi = Number.isFinite(v) && v > 0 ? v : 25;
+  save();
+  renderBmi();
+});
+on('#bmiCard', 'click', e => {
+  const b = e.target.closest('#bmiSetGoal');
+  if (!b || b.disabled) return;
+  const t = num(b.dataset.kg);
+  if (!Number.isFinite(t)) return;
+  S.settings.goal = t;
+  save();
+  const f = $('#dForm');
+  if (f && f.goal) f.goal.value = t;
+  const sf = $('#setForm');
+  if (sf && sf.goal) sf.goal.value = t;
+  $('#dForm') && ($('#dForm').dataset.init = $('#dForm').dataset.init || '1');
+  renderAll();
+  toast(`Goal set to ${kg1(t)} kg`);
 });
 on('#wMetrics', 'click', e => {
   const b = e.target.closest('#wLostBasis button, [data-basis]');
@@ -1130,7 +1251,7 @@ on('#pasteItems', 'input', e => {
 $('#pasteSave').addEventListener('click', () => { if (pasteParsed) applyCode(pasteParsed, $('#pasteTarget').value || null); });
 $('#pasteCancel').addEventListener('click', () => { $('#pastePanel').hidden = true; pasteParsed = null; if ($('#pasteItems')) $('#pasteItems').innerHTML = ''; });
 window.HB = { parseHB, makeHB };
-window.HT = { lostBasis, lastWeightByDay, sma7At, weightTrendDeficit, renderDeficitTrend,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, applySyringeLastOrTypical, syringeFillOf, syringeLastOf, persistSyringeLast, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get syringeLast() { return S.settings.syringeLast; }, get state() { return S; } };
+window.HT = { lostBasis, lastWeightByDay, sma7At, bmiOf, kgAtBmi, bmiCategory, storedTargetBmi, renderBmi, weightTrendDeficit, renderDeficitTrend,  scaleFood, foodByName, foodById, migrateFoodsFromLog, allCatalog, foodKey, defaultAmount, parseHB, makeHB, scaleHBItem, suggestFoods, dataURLtoFile, jpegShareFile, mealShareText, sharePhoto, allPeptides, builtinForPep, ensurePersonalPep, renderDisclaimers, applySyringePep, applySyringeLastOrTypical, syringeFillOf, syringeLastOf, persistSyringeLast, get builtins() { return BUILTIN_FOODS; }, get peptideBuiltins() { return BUILTIN_PEPTIDES; }, get syringeLast() { return S.settings.syringeLast; }, get state() { return S; } };
 
 /* ========== DEFICIT ========== */
 function weightOn(iso) {
@@ -1236,6 +1357,7 @@ on('#dForm', 'input', e => {
   if (e.target.name === 'act') { st.activity = f.act.value; save(); }
   renderDeficit();
   if (e.target.name === 'goal') renderWeight();
+  if (e.target.name === 'ht') renderBmi();
 });
 on('#dForm', 'submit', e => e.preventDefault());
 

@@ -95,3 +95,19 @@ button.linkish{background:none;border:none;color:var(--accent);padding:0;min-hei
 #discIntro{margin-bottom:12px}
 #wLost .seg{margin-top:8px}
 #wLostBasis button{font-size:12px;padding:6px 8px;min-height:36px}
+
+#bmiCard .metrics{margin:8px 0 10px}
+.bmi-bands{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.bmi-band{border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.bmi-band .bmi-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.bmi-band .bmi-name{font-weight:600;color:var(--text)}
+.bmi-band .bmi-kg{font-size:13px;color:var(--muted)}
+.bmi-band .bmi-marks{display:flex;flex-wrap:wrap;gap:6px}
+.bmi-band.on-current,.bmi-band.on-target{border-width:2px}
+.bmi-band.on-current{border-color:var(--accent);background:rgba(15,118,110,.12)}
+.bmi-band.on-target{border-color:var(--goal)}
+.bmi-band.on-current.on-target{border-color:var(--accent)}
+:root[data-theme=dark] .bmi-band.on-current{background:rgba(45,212,191,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bmi-band.on-current{background:rgba(45,212,191,.12)}}
+.bmi-band .tag.current{color:var(--accent);border-color:var(--accent);font-weight:700}
+.bmi-band .tag.target{color:var(--goal);border-color:var(--goal);font-weight:700}
