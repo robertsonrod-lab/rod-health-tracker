@@ -152,3 +152,9 @@ button.linkish{background:none;border:none;color:var(--accent);padding:0;min-hei
 :root[data-theme=dark] .panel-info{border-color:#60a5fa;background:color-mix(in srgb,#3b82f6 8%,var(--card))}
 :root[data-theme=dark] .panel-info .panel-head{border-bottom-color:#60a5fa}
 :root[data-theme=dark] .panel-info .panel-head h2,:root[data-theme=dark] .info-label,:root[data-theme=dark] .comp-link{color:#93c5fd}
+
+/* Other information: video links */
+.info-videos a{display:inline-flex;align-items:flex-start;gap:6px}
+.yt-icon{flex:0 0 auto;display:inline-block;color:#fff;background:#ff0033;border-radius:4px;font-size:9px;line-height:1;padding:4px 5px 3px;margin-top:2px}
+/* Keep anchored panels and peptide entries clear of the app header and the sticky jump toggle */
+#discPanel,#infoPanel,#infoList details.info-pep{scroll-margin-top:var(--disc-anchor-offset, 130px)}

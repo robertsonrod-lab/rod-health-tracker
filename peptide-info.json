@@ -1,5 +1,5 @@
 {
-  "intro": "More detail on each peptide in the app: what it is, claimed benefits, how strong the evidence is, typical research dosing, side effects and cautions, and its status in Australia, with sources. Tap a peptide to open it.",
+  "intro": "More detail on each peptide in the app: what it is, claimed benefits, how strong the evidence is, typical research dosing, side effects and cautions, and its status in Australia, with sources. Videos are third-party opinions, not medical advice. Tap a peptide to open it.",
   "checked": "Australian status checked against the October 2026 Poisons Standard and TGA pages, December 2026.",
   "entries": [
     {
@@ -19,6 +19,16 @@
         {
           "label": "TGA safety alert, 14 Sep 2026: counterfeit retatrutide",
           "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/tga-tests-counterfeit-retatrutide-product-following-serious-adverse-event-report"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Retatrutide Weight Loss Truth — Dr Brad Stanfield",
+          "url": "https://www.youtube.com/watch?v=w0A_VRT3rIE"
+        },
+        {
+          "label": "Retatrutide Explained: The Benefits, Risks & Online Buying Dangers! A Doctor Explains — Dr. Jen Caudle",
+          "url": "https://www.youtube.com/watch?v=y4kZvYzZvS0"
         }
       ]
     },
@@ -43,6 +53,16 @@
         {
           "label": "Thymosin beta-4 review (PMC)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8724243/"
+        }
+      ],
+      "videos": [
+        {
+          "label": "I Analyzed the Wolverine Stack Evidence—Here's What I Found (BPC-157 & TB500 Peptides) — Dr. Chris Raynor | Not Your Everyday Ortho",
+          "url": "https://www.youtube.com/watch?v=-Dhap_CtA9M"
+        },
+        {
+          "label": "BPC-157 & TB-500: The Truth About the Wolverine Stack — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=i7BN8ZHv_u0"
         }
       ]
     },
@@ -70,6 +90,12 @@
           "label": "TGA: how therapeutic peptide products are regulated",
           "url": "https://www.tga.gov.au/products/medicines/monitoring-and-compliance/how-we-regulate-therapeutic-peptide-products"
         }
+      ],
+      "videos": [
+        {
+          "label": "KLOW - Dr Explains The Peptide Stack For Healing, Inflammation and Regeneration — This Is Not Covered - Dr. Ashley Froese",
+          "url": "https://www.youtube.com/watch?v=jcO1yJ1bHvo"
+        }
       ]
     },
     {
@@ -96,6 +122,12 @@
           "label": "TGA: how therapeutic peptide products are regulated",
           "url": "https://www.tga.gov.au/products/medicines/monitoring-and-compliance/how-we-regulate-therapeutic-peptide-products"
         }
+      ],
+      "videos": [
+        {
+          "label": "KLOW - Dr Explains The Peptide Stack For Healing, Inflammation and Regeneration — This Is Not Covered - Dr. Ashley Froese",
+          "url": "https://www.youtube.com/watch?v=jcO1yJ1bHvo"
+        }
       ]
     },
     {
@@ -120,6 +152,16 @@
           "label": "TGA: how therapeutic peptide products are regulated",
           "url": "https://www.tga.gov.au/products/medicines/monitoring-and-compliance/how-we-regulate-therapeutic-peptide-products"
         }
+      ],
+      "videos": [
+        {
+          "label": "Are Copper Peptides Worth It? A Dermatologist on GHK-Cu, \"Copper Uglies\" & Injections — Dr. Aleksandra Brown DO, FAAD",
+          "url": "https://www.youtube.com/watch?v=xSlQzodyRkk"
+        },
+        {
+          "label": "GHK-Cu Peptide Benefits (And a Few Risks) Explained — Dr. Morales Plastic Surgery",
+          "url": "https://www.youtube.com/watch?v=zR_suFDqpvU"
+        }
       ]
     },
     {
@@ -139,6 +181,20 @@
         {
           "label": "TGA advisory on unapproved peptide products",
           "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/understanding-your-responsibilities-when-importing-compounding-and-supplying-unapproved-peptide-products"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Origins & Effects of BPC-157 | Dr. Abud Bakri & Dr. Andrew Huberman — Huberman Lab Clips",
+          "url": "https://www.youtube.com/watch?v=bAj2eMFiA2I"
+        },
+        {
+          "label": "What Science ACTUALLY Says About BPC 157 Benefits — Jeffrey Peng MD",
+          "url": "https://www.youtube.com/watch?v=gaQwrB8HW4o"
+        },
+        {
+          "label": "Peptide BPC-157 - Does It Work? Breaking Down the Evidence and the Hype — Talking With Docs",
+          "url": "https://www.youtube.com/watch?v=HIrI8STJPJo"
         }
       ]
     },
@@ -160,6 +216,16 @@
           "label": "FDA: bulk substances that may present significant safety risks",
           "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
         }
+      ],
+      "videos": [
+        {
+          "label": "What Science ACTUALLY Says About TB 500 Benefits — Jeffrey Peng MD",
+          "url": "https://www.youtube.com/watch?v=C9FOnvFDlSo"
+        },
+        {
+          "label": "Is TB-500 Actually Thymosin Beta 4? The Science Explained — Dr. Greg Jones",
+          "url": "https://www.youtube.com/watch?v=5kmKk85E8IQ"
+        }
       ]
     },
     {
@@ -180,6 +246,16 @@
           "label": "FDA: bulk substances that may present significant safety risks",
           "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
         }
+      ],
+      "videos": [
+        {
+          "label": "CJC-1295 vs Tesamorelin: A Doctor Reveals Which Is Overrated — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=E7RvvS-H4Xs"
+        },
+        {
+          "label": "CJC 1295 - Are you a good candidate for this growth hormone GH peptide for 2023!!! — Debra Durst, MD",
+          "url": "https://www.youtube.com/watch?v=Q8GCjbWNwX0"
+        }
       ]
     },
     {
@@ -199,6 +275,16 @@
         {
           "label": "FDA: bulk substances that may present significant safety risks",
           "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Muscle Builder or More? Dr Reviews Ipamorelin — This Is Not Covered - Dr. Ashley Froese",
+          "url": "https://www.youtube.com/watch?v=ssrWsibV5fI"
+        },
+        {
+          "label": "CJC-1295 vs Ipamorelin: Use Both or Just One? Dr. Jones Explains — Dr. Greg Jones",
+          "url": "https://www.youtube.com/watch?v=5YLRJRI1h7c"
         }
       ]
     },
@@ -223,6 +309,16 @@
         {
           "label": "October 2026 Poisons Standard",
           "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Real Dr Explains CJC-1295 + Ipamorelin - The CLASSIC Peptide Stack — This Is Not Covered - Dr. Ashley Froese",
+          "url": "https://www.youtube.com/watch?v=kdQ83_Je_qs"
+        },
+        {
+          "label": "CJC-1295 vs Ipamorelin: Use Both or Just One? Dr. Jones Explains — Dr. Greg Jones",
+          "url": "https://www.youtube.com/watch?v=5YLRJRI1h7c"
         }
       ]
     },
@@ -252,6 +348,16 @@
           "label": "FDA: bulk substances that may present significant safety risks",
           "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
         }
+      ],
+      "videos": [
+        {
+          "label": "Real Dr Explains CJC-1295 + Ipamorelin - The CLASSIC Peptide Stack — This Is Not Covered - Dr. Ashley Froese (CJC-1295 + ipamorelin component video)",
+          "url": "https://www.youtube.com/watch?v=kdQ83_Je_qs"
+        },
+        {
+          "label": "CJC-1295 vs Tesamorelin: A Doctor Reveals Which Is Overrated — Dr. Alex Tatem (CJC-1295 component video)",
+          "url": "https://www.youtube.com/watch?v=E7RvvS-H4Xs"
+        }
       ]
     },
     {
@@ -271,6 +377,16 @@
         {
           "label": "October 2026 Poisons Standard",
           "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Tesamorelin: The Most PROVEN Fat Loss Peptide Ever Made? — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=vROGf1-5y9o"
+        },
+        {
+          "label": "CJC-1295 vs Tesamorelin: A Doctor Reveals Which Is Overrated — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=E7RvvS-H4Xs"
         }
       ]
     },
@@ -292,6 +408,16 @@
           "label": "FDA: bulk substances that may present significant safety risks",
           "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
         }
+      ],
+      "videos": [
+        {
+          "label": "MOTS-c: The Peptide That Makes Your Cells Think You’re Exercising — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=JI2jCDqCpi4"
+        },
+        {
+          "label": "How does the MOTS-c Peptide Work? — Dr. Rob Swanda",
+          "url": "https://www.youtube.com/watch?v=G-EGnaa1uTs"
+        }
       ]
     },
     {
@@ -311,6 +437,16 @@
         {
           "label": "Semax in ischemic stroke, 2018 (PubMed)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/29798983/"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Semax: Everything You Need to Know - Benefits, Risks & Who Should Use It — Quinn Stillson MD",
+          "url": "https://www.youtube.com/watch?v=RqGey_otfjo"
+        },
+        {
+          "label": "The \"Limitless\" Peptide Actually Exists...SEMAX explained — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=IzfOV0B5nuI"
         }
       ]
     },
@@ -332,6 +468,16 @@
           "label": "Peptide-based anxiolytics: Selank (PubMed)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30255741/"
         }
+      ],
+      "videos": [
+        {
+          "label": "Selank Deep Dive: Anxiety, Cognition, Immune System - Mechanisms, Risks, Forms, & Dosing — Quinn Stillson MD",
+          "url": "https://www.youtube.com/watch?v=v50r2dl4e84"
+        },
+        {
+          "label": "Doctor Explains the Semax & Selank Cognitive Peptide (Risks, Benefits & Who It’s For) — Dr. Jones, DC",
+          "url": "https://www.youtube.com/watch?v=Beua3XywivM"
+        }
       ]
     },
     {
@@ -351,6 +497,16 @@
         {
           "label": "GHK as an anti-ageing peptide (PMC)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789089/"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Are Copper Peptides Worth It? A Dermatologist on GHK-Cu, \"Copper Uglies\" & Injections — Dr. Aleksandra Brown DO, FAAD",
+          "url": "https://www.youtube.com/watch?v=xSlQzodyRkk"
+        },
+        {
+          "label": "GHK-Cu Peptide Benefits (And a Few Risks) Explained — Dr. Morales Plastic Surgery",
+          "url": "https://www.youtube.com/watch?v=zR_suFDqpvU"
         }
       ]
     },
@@ -372,6 +528,16 @@
           "label": "Epithalon induces telomerase activity, 2003 (PubMed)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12937682/"
         }
+      ],
+      "videos": [
+        {
+          "label": "The Fountain of Youth Peptide? The Truth About Epitalon — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=LgDthPQHg1Q"
+        },
+        {
+          "label": "I Investigated Epitalon's Claims - The Results Were Disappointing — Siim Land",
+          "url": "https://www.youtube.com/watch?v=Z2tBiM7Zh6o"
+        }
       ]
     },
     {
@@ -391,6 +557,16 @@
         {
           "label": "DSIP short-term insomnia study, Monti 1987 (PubMed)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/3583493/"
+        }
+      ],
+      "videos": [
+        {
+          "label": "DSIP: The Sleep Peptide Nobody Can Explain — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=J-C-xxL-TzA"
+        },
+        {
+          "label": "I'm a Pathologist. Do Sleep Peptides Work? DSIP, Epitalon, and Orexin — Dr. Amin Hedayat, MD",
+          "url": "https://www.youtube.com/watch?v=eIxKdaCRUt4"
         }
       ]
     },
@@ -412,6 +588,16 @@
           "label": "October 2026 Poisons Standard",
           "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
         }
+      ],
+      "videos": [
+        {
+          "label": "Sermorelin: The “Safer HGH” Has One Huge Problem — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=Uw6Q5Lje9Qs"
+        },
+        {
+          "label": "Is Sermorelin Actually a “Safer HGH” (Doctor Explains) — Dr. Jones, DC",
+          "url": "https://www.youtube.com/watch?v=9P4AOu0LWuE"
+        }
       ]
     },
     {
@@ -431,6 +617,16 @@
         {
           "label": "October 2026 Poisons Standard",
           "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
+        }
+      ],
+      "videos": [
+        {
+          "label": "KPV: This Peptide “Fixes” Your Gut… But There’s a Catch — Dr. Alex Tatem",
+          "url": "https://www.youtube.com/watch?v=spOpffLj9Oo"
+        },
+        {
+          "label": "KPV Peptide: Miracle Cure or Major Risk? — Pharmacist Michael",
+          "url": "https://www.youtube.com/watch?v=5ph3S8mVuuE"
         }
       ]
     },
@@ -452,6 +648,16 @@
           "label": "October 2026 Poisons Standard",
           "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
         }
+      ],
+      "videos": [
+        {
+          "label": "AOD 9604: The Ultimate Guide to Fat Loss, Tissue Repair, and Metabolic Health — Dr. Adam Sewell, M.D. | Medical Entrepreneur",
+          "url": "https://www.youtube.com/watch?v=x4d99Xtz0SU"
+        },
+        {
+          "label": "AOD-9604 A Weight Loss Peptide | Dr. Jones, DC — Dr. Jones, DC",
+          "url": "https://www.youtube.com/watch?v=Kq1-V3-aPL8"
+        }
       ]
     },
     {
@@ -472,6 +678,16 @@
           "label": "FDA: bulk substances that may present significant safety risks",
           "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
         }
+      ],
+      "videos": [
+        {
+          "label": "Thymosin Alpha 1 Explained: Mechanisms, Safety & the Studied Dose — Dr. Greg Jones",
+          "url": "https://www.youtube.com/watch?v=fijKlW-4oa8"
+        },
+        {
+          "label": "What Is Thymosin Alpha 1? How It Works and What the Clinical Data Shows — Josh Holyfield - Health Science",
+          "url": "https://www.youtube.com/watch?v=d_ZW05Wrm_s"
+        }
       ]
     },
     {
@@ -491,6 +707,16 @@
         {
           "label": "Bremelanotide phase 3 trials (PMC)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/"
+        }
+      ],
+      "videos": [
+        {
+          "label": "You Won't Believe the Hidden Benefits of PT-141 for Sexual Desire — Rena Malik, M.D.",
+          "url": "https://www.youtube.com/watch?v=D58NZXJ3UeE"
+        },
+        {
+          "label": "PT-141 Myths Busted! The Truth About This Game-Changing Sex Peptide | Sexual Wellness Podcast — Debra Durst, MD",
+          "url": "https://www.youtube.com/watch?v=deUV6eDsdTs"
         }
       ]
     },
@@ -515,6 +741,20 @@
         {
           "label": "Melanotan II: review of the literature and case report (PMC)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148395/"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Stop Taking Melanotan II... Dermatologist Breaks It Down — Dr. Dustin Portela",
+          "url": "https://www.youtube.com/watch?v=FDqaJxgwCfs"
+        },
+        {
+          "label": "Abnormal moles seen developing in patients using peptide melanotan-II | ABC NEWS — ABC News (Australia)",
+          "url": "https://www.youtube.com/watch?v=___kG0hFXdM"
+        },
+        {
+          "label": "Injectable Peptide for Tanning?! Why you should AVOID this trend — Dr. Shereene Idriss",
+          "url": "https://www.youtube.com/watch?v=J3JnvxwoKfg"
         }
       ]
     }

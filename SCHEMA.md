@@ -67,3 +67,5 @@ because the home-screen app has separate storage).
 ```
 
 The panel lists one collapsible entry per built-in peptide, in catalogue order. Component ids render as buttons that open that component's entry. The Disclaimers panel above it is unchanged.
+
+Each Other information entry can also have `"videos": [ { "label": "Title — Channel", "url": "https://www.youtube.com/watch?v=..." } ]`, shown as a Videos list with a ▶ icon that opens in a new tab.

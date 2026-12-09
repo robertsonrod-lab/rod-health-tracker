@@ -1501,6 +1501,11 @@ function infoEntryHtml(e, name) {
   html += row('Side effects', e.sideEffects);
   html += row('Cautions and contraindications', e.cautions);
   html += row('Australian status', e.australia);
+  const vids = Array.isArray(e.videos) ? e.videos.filter(x => x && /^https:\/\/(www\.|m\.)?youtube\.com\/watch\?v=[\w-]{11}/.test(x.url || '')) : [];
+  if (vids.length) {
+    html += `<div class="info-row"><div class="info-label">Videos</div><ul class="info-sources info-videos">` +
+      vids.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="yt-icon" aria-hidden="true">▶</span>${esc(x.label || x.url)}</a></li>`).join('') + `</ul></div>`;
+  }
   const src = Array.isArray(e.sources) ? e.sources.filter(x => x && /^https:\/\//.test(x.url || '')) : [];
   if (src.length) {
     html += `<div class="info-row"><div class="info-label">Sources</div><ul class="info-sources">` +
@@ -1524,9 +1529,17 @@ function renderOtherInfo() {
   });
   list.innerHTML = out.join('');
 }
+function discAnchorOffset() {
+  const top = $('.top'); const jump = $('#discJump');
+  return (top ? top.offsetHeight : 0) + (jump && jump.offsetParent !== null ? jump.offsetHeight : 0) + 16;
+}
+function setDiscAnchorOffset() {
+  document.documentElement.style.setProperty('--disc-anchor-offset', discAnchorOffset() + 'px');
+}
 function jumpToPanel(id) {
   const el = document.getElementById(id); if (!el) return;
-  const top = $('.top'); const off = (top ? top.offsetHeight : 0) + 8;
+  setDiscAnchorOffset();
+  const off = discAnchorOffset();
   const y = el.getBoundingClientRect().top + window.scrollY - off;
   window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   $$('#discJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === id));
@@ -1539,7 +1552,7 @@ document.addEventListener('click', e => {
     const d = document.querySelector(`#infoList details[data-info-id="${CSS.escape(c.dataset.infoGo)}"]`);
     if (d) {
       d.open = true;
-      const top = $('.top'); const off = (top ? top.offsetHeight : 0) + 8;
+      const off = discAnchorOffset();
       window.scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + window.scrollY - off), behavior: 'smooth' });
     }
   }
