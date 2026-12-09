@@ -1,5 +1,5 @@
-const CACHE = 'health-tracker-v18';
-const ASSETS = ['./', 'index.html', 'styles.css?v=18', 'app.js?v=18', 'foods.json', 'peptides.json', 'peptide-info.json', 'manifest.json',
+const CACHE = 'health-tracker-v19';
+const ASSETS = ['./', 'index.html', 'styles.css?v=19', 'app.js?v=19', 'foods.json', 'peptides.json', 'peptide-info.json', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

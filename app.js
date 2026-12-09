@@ -1481,7 +1481,7 @@ function refInfoHtml(p) {
     ${b.frequency ? `<tr><th>Frequency</th><td>${esc(b.frequency)}</td></tr>` : ''}
   </table>`;
 }
-/* ---------- Other information (Disclaimers tab, second panel) ---------- */
+/* ---------- Other information (Disclaimers tab, first panel since v19) ---------- */
 function pepNameById(id) {
   const b = BUILTIN_PEPTIDES.find(x => x.id === id);
   return b ? b.name : id;

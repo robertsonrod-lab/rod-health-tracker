@@ -66,7 +66,7 @@ because the home-screen app has separate storage).
     "sources": [ { "label", "url" } ] } ] }
 ```
 
-The panel lists one collapsible entry per built-in peptide, in catalogue order. Component ids render as buttons that open that component's entry. The Disclaimers panel above it is unchanged.
+The panel lists one collapsible entry per built-in peptide, in catalogue order. Component ids render as buttons that open that component's entry. Since v19 the Other information panel comes first on the tab, followed by the dashed "Disclaimers below" divider and the Disclaimers panel.
 
 Each Other information entry can also have `"videos": [ { "label": "Title — Channel", "url": "https://www.youtube.com/watch?v=..." } ]`, shown as a Videos list with a ▶ icon that opens in a new tab.
 
