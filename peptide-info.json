@@ -1,0 +1,522 @@
+{
+  "intro": "More detail on each peptide in the app: what it is, claimed benefits, how strong the evidence is, typical research dosing, side effects and cautions, and its status in Australia, with sources. Tap a peptide to open it.",
+  "checked": "Australian status checked against the October 2026 Poisons Standard and TGA pages, December 2026.",
+  "entries": [
+    {
+      "id": "retatrutide",
+      "what": "An investigational once-weekly injection from Eli Lilly that activates three gut-hormone receptors at once: GLP-1, GIP and glucagon. GLP-1 and GIP reduce appetite and improve blood sugar; the glucagon part is thought to add to energy use.",
+      "benefits": "Large weight loss and lower HbA1c in trials. Phase 2: up to 24.2% average weight loss at 48 weeks (12 mg) versus 2.1% on placebo. Phase 3 (2026): up to 20.8% at 80 weeks in obesity with type 2 diabetes, and 25.7% versus 20.3% for tirzepatide (Zepbound) in a head-to-head trial.",
+      "evidenceLevel": "Human RCTs (phase 2 and phase 3 published or reported). Not approved anywhere.",
+      "dosing": "App reference: 1–12 mg once weekly, usually started at 1 or 2 mg and increased. Phase 3 trials used 4, 9 and 12 mg maintenance doses with gradual escalation.",
+      "sideEffects": "Mostly gut effects: nausea (34% vs 14% for tirzepatide in TRIUMPH-5), constipation and decreased appetite. Dysesthesia (abnormal skin sensations) in about 9%, low blood pressure in about 6%. Heart rate rises in a dose-dependent way (about +7 bpm at 12 mg at 48 weeks in phase 2). Stopping because of side effects: 7.9% vs 3.9% for tirzepatide.",
+      "cautions": "As with other GLP-1-type drugs, likely cautions include pancreatitis, gallbladder problems and dehydration from vomiting. Counterfeit and mislabelled vials are a real risk in Australia (see below).",
+      "australia": "Not approved by the TGA or any comparable regulator; available only in clinical trials. On 14 Sep 2026 the TGA reported a serious adverse event (uncontrollable vomiting and a torn oesophagus) linked to a vial sold as retatrutide that contained no retatrutide, only undeclared semaglutide at about 8 times the level in registered semaglutide products.",
+      "sources": [
+        {
+          "label": "NEJM 2023: phase 2 obesity trial",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2301972"
+        },
+        {
+          "label": "TGA safety alert, 14 Sep 2026: counterfeit retatrutide",
+          "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/tga-tests-counterfeit-retatrutide-product-following-serious-adverse-event-report"
+        }
+      ]
+    },
+    {
+      "id": "wolverine",
+      "what": "A blend of BPC-157 and TB-500 sold for recovery and injury repair. BPC-157 is a 15-amino-acid peptide derived from a stomach protein; TB-500 is a synthetic fragment of thymosin beta-4.",
+      "benefits": "Claimed faster healing of tendons, ligaments and muscle, and less inflammation. These claims come from animal studies of the separate peptides.",
+      "evidenceLevel": "No human data for the blend. The components are animal or lab only for injury repair.",
+      "components": [
+        "bpc-157",
+        "tb-500"
+      ],
+      "dosing": "App reference follows the components: BPC-157 250–500 mcg once or twice daily, and TB-500 2–5 mg twice weekly. Vials are commonly 5 + 5 mg or 10 + 10 mg.",
+      "sideEffects": "No human safety data for the blend. Injection-site reactions are possible.",
+      "cautions": "Both components are Schedule 4 and Appendix D in Australia. TB-500 and BPC-157 are prohibited in sport by WADA.",
+      "australia": "Both BPC-157 and TB-500 are Schedule 4 (prescription only) and listed in Appendix D, clause 5 of the October 2026 Poisons Standard, where possession without authority (for example, without a legal prescription) is illegal. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "BPC-157 as an investigational peptide (2026 review, PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210877/"
+        },
+        {
+          "label": "Thymosin beta-4 review (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8724243/"
+        }
+      ]
+    },
+    {
+      "id": "klow",
+      "what": "A four-peptide blend of GHK-Cu, BPC-157, TB-500 and KPV, sold for skin, tissue repair and recovery. A typical 80 mg vial is 50 mg GHK-Cu plus 10 mg each of the other three, but ratios vary by seller. This entry is the 2 mL reconstitution. GLOW is the three-peptide version without KPV.",
+      "benefits": "Claimed skin quality (GHK-Cu), tissue and gut repair (BPC-157, TB-500) and less inflammation (KPV). No study has tested the four together.",
+      "evidenceLevel": "No human data for the blend. Components: topical GHK-Cu has small human skin studies; BPC-157, TB-500 and KPV are mostly animal or lab only.",
+      "components": [
+        "ghk-cu",
+        "bpc-157",
+        "tb-500",
+        "kpv"
+      ],
+      "dosing": "App reference: 2–6 mg of the whole blend once daily. 2 mg is about 5 units from an 80 mg vial in 2 mL (1.25 mg GHK-Cu plus 250 mcg of each other peptide).",
+      "sideEffects": "No human safety data for the blend. Injection-site reactions are possible; injectable GHK-Cu has limited human safety data.",
+      "cautions": "The blend contains BPC-157 and TB-500, which are Schedule 4 and Appendix D in Australia. Ratios vary by seller, so use the vial label.",
+      "australia": "Unapproved blend, not on the ARTG. BPC-157 and TB-500 are Schedule 4 and Appendix D, clause 5 (possession without authority is illegal). GHK-Cu and KPV are not named in the Poisons Standard.",
+      "sources": [
+        {
+          "label": "GHK-Cu regenerative actions (Pickart 2018, PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073405/"
+        },
+        {
+          "label": "TGA: how therapeutic peptide products are regulated",
+          "url": "https://www.tga.gov.au/products/medicines/monitoring-and-compliance/how-we-regulate-therapeutic-peptide-products"
+        }
+      ]
+    },
+    {
+      "id": "klow-3ml",
+      "what": "The same four-peptide KLOW blend (GHK-Cu, BPC-157, TB-500 and KPV), with this protocol reconstituting the 80 mg vial in 3 mL of bacteriostatic water (26.67 mg/mL).",
+      "benefits": "Same claimed benefits as KLOW: skin quality, tissue repair and less inflammation. Only the mixing volume and dose units differ.",
+      "evidenceLevel": "No human data for the blend. Components: topical GHK-Cu has small human skin studies; BPC-157, TB-500 and KPV are mostly animal or lab only.",
+      "components": [
+        "ghk-cu",
+        "bpc-157",
+        "tb-500",
+        "kpv"
+      ],
+      "dosing": "App reference: 3.2 mg of the whole blend once daily (2 mg GHK-Cu plus 400 mcg each of BPC-157, TB-500 and KPV), which is 0.12 mL or 12 units. 10 units (about 2.67 mg) gives 30 even injections per vial. Cycle 2–3 months on, 1 month off.",
+      "sideEffects": "No human safety data for the blend. Injection-site reactions are possible.",
+      "cautions": "Contains BPC-157 and TB-500, which are Schedule 4 and Appendix D in Australia. Ratios vary by seller, so use the vial label.",
+      "australia": "Unapproved blend, not on the ARTG. BPC-157 and TB-500 are Schedule 4 and Appendix D, clause 5 (possession without authority is illegal). GHK-Cu and KPV are not named in the Poisons Standard.",
+      "sources": [
+        {
+          "label": "GHK-Cu regenerative actions (Pickart 2018, PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073405/"
+        },
+        {
+          "label": "TGA: how therapeutic peptide products are regulated",
+          "url": "https://www.tga.gov.au/products/medicines/monitoring-and-compliance/how-we-regulate-therapeutic-peptide-products"
+        }
+      ]
+    },
+    {
+      "id": "kcu",
+      "what": "\"KCU\" is not a standardised product. It usually means GHK-Cu (the copper peptide), or sometimes a GHK-Cu/KPV blend. Check the vial label to see what is in it.",
+      "benefits": "Same claimed benefits as whatever it contains: skin repair and collagen for GHK-Cu, and less inflammation for KPV.",
+      "evidenceLevel": "No human data under this name. GHK-Cu topical skin studies are small; KPV is animal only.",
+      "components": [
+        "ghk-cu",
+        "kpv"
+      ],
+      "dosing": "App reference: if GHK-Cu, 1–2 mg daily; if the blend includes KPV, 200–500 mcg daily of KPV. Dosing depends on which peptide is in the vial.",
+      "sideEffects": "No human safety data under this name. Injectable GHK-Cu has limited human safety data.",
+      "cautions": "Because the name is ambiguous, confirm the contents and strength before calculating units.",
+      "australia": "Unapproved. GHK-Cu and KPV are not named in the October 2026 Poisons Standard, and GHK-Cu is not on the ARTG.",
+      "sources": [
+        {
+          "label": "GHK as an anti-ageing peptide (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789089/"
+        },
+        {
+          "label": "TGA: how therapeutic peptide products are regulated",
+          "url": "https://www.tga.gov.au/products/medicines/monitoring-and-compliance/how-we-regulate-therapeutic-peptide-products"
+        }
+      ]
+    },
+    {
+      "id": "bpc-157",
+      "what": "Body Protection Compound-157, a synthetic 15-amino-acid peptide based on a protein found in stomach juice. In animals it appears to promote blood-vessel growth and tissue repair.",
+      "benefits": "Claimed healing of tendons, ligaments, muscle and gut, and healing of fistulas. Almost all of this evidence is from animal studies.",
+      "evidenceLevel": "Animal or lab only, apart from a few very small human studies. A 2005 randomised enema trial in 53 people with ulcerative colitis was not statistically significant. A 2026 review found human data inadequate.",
+      "dosing": "App reference: 250–500 mcg once or twice daily, subcutaneous. These are commonly cited research-use figures, not from trials.",
+      "sideEffects": "Human safety is largely unknown. Injection-site reactions are possible. The FDA has raised concerns about immune reactions from peptide aggregation and impurities in compounded products.",
+      "cautions": "Prohibited in sport by WADA. Long-term effects are unknown.",
+      "australia": "BPC-157 is Schedule 4 (prescription only) and listed in Appendix D, clause 5 of the October 2026 Poisons Standard, where possession without authority (for example, without a legal prescription) is illegal. Not on the ARTG, so unapproved. The TGA names it as an example of an unapproved peptide product.",
+      "sources": [
+        {
+          "label": "BPC-157 as an investigational peptide (2026 review, PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210877/"
+        },
+        {
+          "label": "TGA advisory on unapproved peptide products",
+          "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/understanding-your-responsibilities-when-importing-compounding-and-supplying-unapproved-peptide-products"
+        }
+      ]
+    },
+    {
+      "id": "tb-500",
+      "what": "A synthetic 7-amino-acid fragment (LKKTETQ) of thymosin beta-4, a natural protein involved in cell movement and wound healing. TB-500 is not the same as full-length thymosin beta-4.",
+      "benefits": "Claimed faster recovery from tendon, ligament and muscle injuries, and better flexibility. Evidence is from animal and lab studies.",
+      "evidenceLevel": "Animal or lab only for TB-500. Some human trials of full-length thymosin beta-4 eye drops and wound gels exist, but they are not trials of TB-500.",
+      "dosing": "App reference: 2–5 mg twice weekly for a loading phase, then often 2 mg weekly or fortnightly.",
+      "sideEffects": "No human exposure data for TB-500 found by the FDA. Injection-site reactions are possible.",
+      "cautions": "Thymosin beta-4 and its derivatives, including TB-500, are prohibited in sport by WADA. Purity of commercial products is a concern.",
+      "australia": "TB-500 and thymosin beta-4 are each Schedule 4 (prescription only) and listed in Appendix D, clause 5 of the October 2026 Poisons Standard, where possession without authority (for example, without a legal prescription) is illegal. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "Progress on the function and application of thymosin beta-4 (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8724243/"
+        },
+        {
+          "label": "FDA: bulk substances that may present significant safety risks",
+          "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+        }
+      ]
+    },
+    {
+      "id": "cjc-1295",
+      "what": "A long-acting analogue of growth-hormone-releasing hormone (GHRH). The \"with DAC\" form binds to albumin in the blood, so one dose raises growth hormone for days. \"CJC-1295 without DAC\" is modified GRF 1-29, which acts for minutes to hours.",
+      "benefits": "Claimed more growth hormone and IGF-1, better sleep, recovery, fat loss and muscle. Human studies show GH and IGF-1 rise, but health benefits beyond that are unproven.",
+      "evidenceLevel": "Small human studies (healthy adults, 2006). A phase 2 trial in HIV lipodystrophy was halted in July 2006 after a participant died of a heart attack; the company said the most likely cause was undiagnosed coronary artery disease, not the drug.",
+      "dosing": "App reference: without DAC (Mod GRF 1-29) 100–300 mcg 1–3 times daily; with DAC 1–2 mg once or twice weekly. Confirm whether a vial includes DAC, because dosing differs.",
+      "sideEffects": "Injection-site reactions (redness, pain, itching) were common in the 2006 study, plus headache, diarrhoea and flushing or warmth with a transient blood-pressure drop. The FDA lists serious adverse events linked to CJC-1295, including increased heart rate and systemic vasodilatory reactions.",
+      "cautions": "Raises IGF-1, which is a theoretical concern with active cancer. Prohibited in sport by WADA.",
+      "australia": "CJC-1295 is Schedule 4 (prescription only) and listed in Appendix D, clause 5 of the October 2026 Poisons Standard, where possession without authority (for example, without a legal prescription) is illegal. Not on the ARTG, so unapproved. The TGA names it as an example of an unapproved peptide product.",
+      "sources": [
+        {
+          "label": "Teichman et al. 2006, JCEM: CJC-1295 in healthy adults (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16352683/"
+        },
+        {
+          "label": "FDA: bulk substances that may present significant safety risks",
+          "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+        }
+      ]
+    },
+    {
+      "id": "ipamorelin",
+      "what": "A synthetic peptide that activates the ghrelin receptor, which triggers the pituitary to release growth hormone. It was designed to be selective, with little effect on cortisol or prolactin.",
+      "benefits": "Claimed more growth hormone, better sleep, recovery and body composition. It was trialled for postoperative ileus (slow gut after bowel surgery).",
+      "evidenceLevel": "Small human studies. A phase 2 randomised trial in 117 bowel-resection patients found no significant benefit for postoperative ileus (p = 0.15). No trials for anti-ageing or body composition.",
+      "dosing": "App reference: 200–300 mcg 1–3 times daily, often at bedtime.",
+      "sideEffects": "The ileus trial reported similar overall adverse-event rates to placebo. The FDA notes serious adverse events, including deaths, in an intravenous study, although the cause was unclear, and flags immune-reaction risk from aggregation and impurities.",
+      "cautions": "Prohibited in sport by WADA (growth hormone secretagogues).",
+      "australia": "Ipamorelin is Schedule 4 (prescription only) and listed in Appendix D, clause 5 of the October 2026 Poisons Standard, where possession without authority (for example, without a legal prescription) is illegal. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "Beck et al. 2014: ipamorelin for postoperative ileus (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25331030/"
+        },
+        {
+          "label": "FDA: bulk substances that may present significant safety risks",
+          "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+        }
+      ]
+    },
+    {
+      "id": "cjc-ipamorelin",
+      "what": "A blend of CJC-1295 (usually the no-DAC form) and ipamorelin. CJC-1295 acts on the GHRH receptor and ipamorelin on the ghrelin receptor; together they are claimed to release more growth hormone than either alone.",
+      "benefits": "Claimed better sleep, recovery, fat loss and muscle through higher growth hormone. Not tested as a combination in trials.",
+      "evidenceLevel": "No human data for the combination. Each component has only small human studies.",
+      "components": [
+        "cjc-1295",
+        "ipamorelin"
+      ],
+      "dosing": "App reference: 100–300 mcg of each, 1–2 times daily, often at bedtime. Commonly a 2 mg + 2 mg vial in 2 mL.",
+      "sideEffects": "No human safety data for the blend. Component effects include injection-site reactions, flushing and headache.",
+      "cautions": "Both components are Schedule 4 and Appendix D in Australia, and both are prohibited in sport by WADA.",
+      "australia": "Both CJC-1295 and ipamorelin are Schedule 4 (prescription only) and listed in Appendix D, clause 5 of the October 2026 Poisons Standard, where possession without authority (for example, without a legal prescription) is illegal. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "Teichman et al. 2006, JCEM: CJC-1295 in healthy adults (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16352683/"
+        },
+        {
+          "label": "October 2026 Poisons Standard",
+          "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
+        }
+      ]
+    },
+    {
+      "id": "cjc-dac-ipamorelin",
+      "what": "A blend of CJC-1295 with DAC and ipamorelin. CJC-1295 with DAC is a GHRH analogue that binds to albumin in the blood, giving it a half-life of about 6–8 days, so it keeps growth hormone and IGF-1 raised for days after one dose. Ipamorelin activates the ghrelin receptor and triggers one short growth-hormone pulse per dose; its half-life is about 2 hours. Ipamorelin has no DAC form; the DAC belongs to CJC-1295. This is different from the existing \"CJC-1295 / Ipamorelin\" entry, which is usually the no-DAC form dosed daily.",
+      "benefits": "Claimed more growth hormone, better sleep, recovery, fat loss and lean mass. Human studies of CJC-1295 with DAC show GH and IGF-1 rise, but health benefits beyond that are unproven, and the blend itself has not been trialled.",
+      "evidenceLevel": "No human data for the blend. CJC-1295 with DAC: small human studies. Ipamorelin: small human studies.",
+      "components": [
+        "cjc-1295",
+        "ipamorelin"
+      ],
+      "dosing": "App reference: 1 mg of each once weekly (20 units from a 5 mg + 5 mg vial in 2 mL); up to 2 mg of each weekly is sometimes cited. Ipamorelin on its own is usually 200–300 mcg daily, often at bedtime. How a combined vial works: the two peptides are mixed in a fixed 1:1 ratio, so every injection gives equal amounts of each and they can't be dosed separately. Weekly injections follow the long-acting CJC-1295 with DAC but give ipamorelin only once a week; daily injections to suit ipamorelin would make the long-acting CJC-1295 with DAC build up. To dose each on its own schedule, the two would need to be in separate vials. Because of its long half-life, CJC-1295 with DAC levels can accumulate with repeated weekly doses.",
+      "sideEffects": "From CJC-1295 with DAC studies: injection-site reactions (redness, pain, itching), headache, diarrhoea, and flushing or warmth with a transient blood-pressure drop. Growth hormone can cause water retention (swelling, joint aches, tingling in the hands). The FDA lists serious adverse events linked to CJC-1295, including increased heart rate and systemic vasodilatory reactions, and notes serious adverse events including deaths in an intravenous ipamorelin study, although the cause was unclear.",
+      "cautions": "Raises GH and IGF-1; sustained IGF-1 elevation is a theoretical concern with active cancer. Growth hormone can reduce insulin sensitivity and raise blood glucose. A phase 2 trial of CJC-1295 (DAC:GRF) in HIV lipodystrophy was halted in July 2006 after a participant died of a heart attack about two hours after a dose; the company said the most likely cause was undiagnosed coronary artery disease, and the death was not shown to be drug-related. Both peptides are prohibited in sport by WADA.",
+      "australia": "Both CJC-1295 and ipamorelin are Schedule 4 (prescription only) and listed in Appendix D, clause 5 of the October 2026 Poisons Standard, where possession without authority (for example, without a legal prescription) is illegal. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "Teichman et al. 2006, JCEM: CJC-1295 in healthy adults (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16352683/"
+        },
+        {
+          "label": "ConjuChem 2006: findings of the DAC:GRF trial death investigation",
+          "url": "https://www.biospace.com/conjuchem-provides-findings-of-dac-tm-grf-hiv-lipodystrophy-trial-investigation"
+        },
+        {
+          "label": "FDA: bulk substances that may present significant safety risks",
+          "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin",
+      "what": "A stabilised analogue of growth-hormone-releasing hormone (GHRH). It makes the pituitary release the body's own growth hormone, which raises IGF-1 and reduces belly (visceral) fat.",
+      "benefits": "FDA-approved (as Egrifta) to reduce excess abdominal fat in adults with HIV-associated lipodystrophy. Claimed elsewhere for general fat loss and anti-ageing, which is not an approved use.",
+      "evidenceLevel": "Approved drug (US, for HIV lipodystrophy) with human RCTs behind that approval.",
+      "dosing": "App reference: 2 mg once daily, subcutaneous.",
+      "sideEffects": "Joint pain, injection-site redness and swelling, and fluid retention (peripheral oedema, carpal tunnel). Hypersensitivity reactions in about 4%.",
+      "cautions": "Raises IGF-1. Can cause glucose intolerance or diabetes (HbA1c of 6.5% or more in 5% vs 1% on placebo). Contraindicated with active cancer, pregnancy, and disruption of the hypothalamic-pituitary axis. Prohibited in sport by WADA.",
+      "australia": "Not on the ARTG, so unapproved here (keyword searches found no tesamorelin or Egrifta entry). Not named in the October 2026 Poisons Standard, but GHRHs as a class are Schedule 4 and Appendix D, clause 5; whether that class entry covers tesamorelin is not confirmed.",
+      "sources": [
+        {
+          "label": "FDA prescribing information: Egrifta (tesamorelin)",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf"
+        },
+        {
+          "label": "October 2026 Poisons Standard",
+          "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
+        }
+      ]
+    },
+    {
+      "id": "mots-c",
+      "what": "A 16-amino-acid peptide encoded in mitochondrial DNA. It activates AMPK, a cellular energy sensor, and is studied for metabolism and exercise.",
+      "benefits": "Claimed better insulin sensitivity, exercise capacity, fat metabolism and bone health. Bone findings are from mouse studies, including less bone loss in ovariectomised mice.",
+      "evidenceLevel": "Animal or lab only for MOTS-c itself. The FDA says it has found no human exposure data. A MOTS-c analogue (CB4211) was tested in a small phase 1 trial, which is not the same as MOTS-c.",
+      "dosing": "App reference: 5–10 mg, 2–3 times weekly, or 10 mg once weekly. These are commonly cited research figures.",
+      "sideEffects": "No human safety data for MOTS-c.",
+      "cautions": "Unknown long-term effects.",
+      "australia": "Not named in the October 2026 Poisons Standard. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "MOTS-c suppresses ovariectomy-induced bone loss (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27237975/"
+        },
+        {
+          "label": "FDA: bulk substances that may present significant safety risks",
+          "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+        }
+      ]
+    },
+    {
+      "id": "semax",
+      "what": "A synthetic analogue of a fragment of ACTH (adrenocorticotropic hormone), developed in Russia and given as a nasal spray. In rats it raises BDNF, a protein involved in nerve growth and repair.",
+      "benefits": "Claimed better focus, memory and neuroprotection; used in Russia for stroke recovery. Human evidence is limited and mostly from Russian studies.",
+      "evidenceLevel": "Small human studies. Stroke studies are mostly Russian and often don't describe randomisation or blinding.",
+      "dosing": "App reference: 200–600 mcg intranasal, 1–2 times daily, in courses of 5–14 days.",
+      "sideEffects": "Not well characterised in Western literature. The FDA says it lacks enough safety information to know whether compounded semax would cause harm.",
+      "cautions": "Nasal route; products sold online are unapproved and not quality-checked.",
+      "australia": "Not named in the October 2026 Poisons Standard. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "Semax and BDNF in rat hippocampus (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16996037/"
+        },
+        {
+          "label": "Semax in ischemic stroke, 2018 (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29798983/"
+        }
+      ]
+    },
+    {
+      "id": "selank",
+      "what": "A synthetic heptapeptide based on tuftsin, an immune peptide, developed in Russia and given as a nasal spray. Lab studies suggest it modulates GABA receptors.",
+      "benefits": "Claimed less anxiety without the sedation of benzodiazepines. Human data are a few small Russian anxiety studies.",
+      "evidenceLevel": "Small human studies. A 62-patient Russian study compared it with the benzodiazepine medazepam; it had no placebo group and didn't describe blinding.",
+      "dosing": "App reference: 250–500 mcg intranasal, 1–2 times daily, in courses of about 10–14 days.",
+      "sideEffects": "Not well characterised. The FDA flags possible immune-reaction risk from aggregation and impurities and says it lacks important human safety information.",
+      "cautions": "Products sold online are unapproved and not quality-checked.",
+      "australia": "Not named in the October 2026 Poisons Standard. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "Selank in generalised anxiety and neurasthenia, 2008 (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18454096/"
+        },
+        {
+          "label": "Peptide-based anxiolytics: Selank (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30255741/"
+        }
+      ]
+    },
+    {
+      "id": "ghk-cu",
+      "what": "Glycyl-L-histidyl-L-lysine bound to copper, a natural tripeptide in human blood. Levels fall with age. It affects many genes involved in tissue repair, inflammation and antioxidant defence.",
+      "benefits": "Skin: more collagen and elastin, firmer skin, fewer fine lines (topical creams). Wound repair and anti-inflammatory effects in lab and animal studies. Anti-ageing claims for injectable use are not proven in people.",
+      "evidenceLevel": "Topical: small human studies (for example, a 12-week cream study in 71 women). Injectable: animal or lab only.",
+      "dosing": "App reference: 1–2 mg daily, or 1–2 mg a few times a week, injectable. These are commonly cited research-use figures.",
+      "sideEffects": "Topical use is generally well tolerated. For injectable GHK-Cu, the FDA says there are limited human data and flags immune-reaction risk from aggregation and impurities.",
+      "cautions": "The TGA says GHK-Cu has not been evaluated for quality, safety or efficacy in humans.",
+      "australia": "Not specifically scheduled in the Poisons Standard and not on the ARTG, so unapproved for therapeutic use. The TGA names it as an example of an unapproved peptide product.",
+      "sources": [
+        {
+          "label": "Regenerative and protective actions of GHK-Cu (2018, PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073405/"
+        },
+        {
+          "label": "GHK as an anti-ageing peptide (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789089/"
+        }
+      ]
+    },
+    {
+      "id": "epithalon",
+      "what": "A synthetic tetrapeptide (Ala-Glu-Asp-Gly) based on epithalamin, an extract of cattle pineal glands, developed by Khavinson's group in Russia. In cell studies it activates telomerase.",
+      "benefits": "Claimed longer telomeres, better sleep and melatonin rhythm, and longer life. Human longevity studies mostly used the pineal extract epithalamin, not synthetic epithalon.",
+      "evidenceLevel": "Mostly animal or lab only. Human telomere data are limited to small ex-vivo lymphocyte studies. The Russian clinical studies have not been independently confirmed.",
+      "dosing": "App reference: 5–10 mg daily for 10–20 days, usually 1–2 courses a year.",
+      "sideEffects": "No reliable human safety data. The FDA says it has not identified safety information for the proposed routes.",
+      "cautions": "Unknown long-term effects, including on cancer risk from telomerase activation (theoretical).",
+      "australia": "Not named in the October 2026 Poisons Standard. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "Epitalon and telomere length in human cell lines, 2025 (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40908429/"
+        },
+        {
+          "label": "Epithalon induces telomerase activity, 2003 (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12937682/"
+        }
+      ]
+    },
+    {
+      "id": "dsip",
+      "what": "Delta sleep-inducing peptide, a nine-amino-acid peptide first isolated from rabbit brain in 1977. It is broken down quickly, with a half-life of about 7–8 minutes in human blood.",
+      "benefits": "Claimed deeper sleep and help with insomnia, and sometimes stress or withdrawal. Human results are mixed and weak.",
+      "evidenceLevel": "Small human studies. Early positive reports came mainly from one research group; independent double-blind trials in chronic insomnia found weak effects of little clinical significance.",
+      "dosing": "App reference: 25–100 mcg at bedtime, commonly 100 mcg. The controlled insomnia trials used intravenous DSIP.",
+      "sideEffects": "Not well characterised. The FDA says it has not identified safety information for the proposed route.",
+      "cautions": "Unknown long-term effects.",
+      "australia": "Not named in the October 2026 Poisons Standard. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "DSIP in chronic insomnia, double-blind, Bes 1992 (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1299794/"
+        },
+        {
+          "label": "DSIP short-term insomnia study, Monti 1987 (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3583493/"
+        }
+      ]
+    },
+    {
+      "id": "sermorelin",
+      "what": "The first 29 amino acids of growth-hormone-releasing hormone (GHRH 1-29), the shortest fragment with full activity. It prompts the pituitary to release the body's own growth hormone.",
+      "benefits": "Previously approved in the US (as Geref) to diagnose and treat growth hormone deficiency in children. Claimed for adults for anti-ageing, sleep and body composition; not proven for those uses.",
+      "evidenceLevel": "Approved drug in the past (US, children with growth hormone deficiency). Adult wellness use has little controlled evidence.",
+      "dosing": "App reference: 200–300 mcg subcutaneous at bedtime, daily.",
+      "sideEffects": "Injection-site reactions (pain, redness, swelling) in about 1 in 6 patients on the old label; headache and facial flushing in under 1%. Label data come from children.",
+      "cautions": "The branded product was discontinued by the manufacturer in 2008 and the FDA later found this was not for safety or effectiveness reasons. Prohibited in sport by WADA (GHRH analogues).",
+      "australia": "Sermorelin is listed by name in Schedule 4 (prescription only) of the October 2026 Poisons Standard, and is not listed in Appendix D. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "FDA: Geref (sermorelin) approval history",
+          "url": "https://www.federalregister.gov/documents/full_text/html/2013/03/04/2013-04827.html"
+        },
+        {
+          "label": "October 2026 Poisons Standard",
+          "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
+        }
+      ]
+    },
+    {
+      "id": "kpv",
+      "what": "Lysine-proline-valine, the last three amino acids of alpha-melanocyte-stimulating hormone (alpha-MSH). It has anti-inflammatory effects in lab and mouse studies, partly through a gut peptide transporter.",
+      "benefits": "Claimed less gut and skin inflammation, including in inflammatory bowel disease. Evidence is from mouse colitis models.",
+      "evidenceLevel": "Animal or lab only. No human trials of KPV found.",
+      "dosing": "App reference: 200–500 mcg daily (oral, nasal or subcutaneous). These are commonly cited research-use figures.",
+      "sideEffects": "No human safety data.",
+      "cautions": "Unknown long-term effects.",
+      "australia": "Not named in the October 2026 Poisons Standard. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "KPV in murine models of inflammatory bowel disease (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2431115/"
+        },
+        {
+          "label": "October 2026 Poisons Standard",
+          "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
+        }
+      ]
+    },
+    {
+      "id": "aod-9604",
+      "what": "A modified fragment of human growth hormone (amino acids 176–191), developed in Australia for fat loss. It was designed to mimic growth hormone's fat-breakdown effect without its effects on blood sugar or growth.",
+      "benefits": "Claimed fat loss. In human trials it did not produce meaningful weight loss.",
+      "evidenceLevel": "Human RCTs, but the large phase 2b obesity trial (502 people, oral AOD-9604) missed its 12-week weight-loss endpoint, and obesity development stopped in 2007. Safety in trials was similar to placebo.",
+      "dosing": "App reference: 250–300 mcg in the morning, or around 300 mcg to 1 mg daily, injectable. Injectable figures are commonly cited research-use.",
+      "sideEffects": "Trials found adverse events similar to placebo, with no effect on glucose or IGF-1. The FDA notes serious adverse events that may be associated with AOD-9604, though causality is unclear.",
+      "cautions": "Prohibited in sport by WADA.",
+      "australia": "AOD-9604 is Schedule 4 (prescription only) and listed in Appendix D, clause 5 of the October 2026 Poisons Standard, where possession without authority (for example, without a legal prescription) is illegal. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "Stier et al. 2013: safety and tolerability of AOD9604 in humans",
+          "url": "https://www.jofem.org/index.php/jofem/article/view/157"
+        },
+        {
+          "label": "October 2026 Poisons Standard",
+          "url": "https://www.legislation.gov.au/F2026L01327/latest/text"
+        }
+      ]
+    },
+    {
+      "id": "thymosin-a1",
+      "what": "Thymosin alpha-1 (thymalfasin), a 28-amino-acid peptide from the thymus gland that modulates the immune system, increasing T-cell activity.",
+      "benefits": "Approved in some countries (as Zadaxin) for chronic hepatitis B. Also studied in sepsis, cancer and as a vaccine booster.",
+      "evidenceLevel": "Approved drug in some countries (for example, Italy and China) for hepatitis; not FDA-approved. A 2025 phase 3 trial in 1,106 adults with sepsis found no reduction in 28-day deaths (23.4% vs 24.1%).",
+      "dosing": "App reference: 1.6 mg twice weekly, subcutaneous. 1.6 mg is the usual clinical vial.",
+      "sideEffects": "Generally well tolerated; safety was similar to placebo in the sepsis trial. The FDA flags possible immune-reaction risk and impurities in compounded products.",
+      "cautions": "Immune-modulating, so discuss with a doctor if you have an autoimmune condition or take immune-suppressing drugs.",
+      "australia": "Not named in the October 2026 Poisons Standard. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "TESTS trial: thymosin alpha-1 for sepsis, BMJ 2025 (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/"
+        },
+        {
+          "label": "FDA: bulk substances that may present significant safety risks",
+          "url": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"
+        }
+      ]
+    },
+    {
+      "id": "pt-141",
+      "what": "Bremelanotide (PT-141), a melanocortin receptor agonist that acts in the brain on pathways involved in sexual desire. It is given as an injection as needed.",
+      "benefits": "FDA-approved (as Vyleesi) for acquired, generalised hypoactive sexual desire disorder in premenopausal women.",
+      "evidenceLevel": "Approved drug (US) with two phase 3 RCTs in premenopausal women. Not studied in postmenopausal women.",
+      "dosing": "App reference: 1.75 mg subcutaneous as needed, no more than one dose in 24 hours. The label limits use to 8 doses a month.",
+      "sideEffects": "Nausea in about 40%, flushing and headache. Each dose briefly raises blood pressure and lowers heart rate. Skin darkening (face, gums, breasts) in about 1%, which may not go away.",
+      "cautions": "Contraindicated with uncontrolled high blood pressure or known cardiovascular disease. Safety in postmenopausal women is unknown.",
+      "australia": "Not named in the October 2026 Poisons Standard. Not on the ARTG, so unapproved.",
+      "sources": [
+        {
+          "label": "FDA prescribing information: Vyleesi (bremelanotide)",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf"
+        },
+        {
+          "label": "Bremelanotide phase 3 trials (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/"
+        }
+      ]
+    },
+    {
+      "id": "melanotan-2",
+      "what": "Melanotan II (MT-2) is a synthetic cyclic analogue of alpha-melanocyte-stimulating hormone (alpha-MSH). It activates melanocortin receptors: MC1 receptors on skin pigment cells increase melanin, giving a tan without much sun, while MC3 and MC4 receptors in the brain affect appetite and sexual arousal. It is related to, but different from, Melanotan I (afamelanotide), which is an approved implant for a rare light-sensitivity disorder.",
+      "benefits": "Claimed skin tanning with less UV exposure, and sometimes libido or appetite effects. The tanning effect doesn't protect against UV damage the way sunscreen does.",
+      "evidenceLevel": "Small human studies (early pilot trials in the 1990s). Not approved anywhere for tanning.",
+      "dosing": "App reference: start low, 0.1–0.25 mg. Loading: 0.25–0.5 mg once daily, often in the evening, until the tan develops. Maintenance: 0.5–1 mg once or twice weekly. Vial: commonly 10 mg, often reconstituted in 2 mL (5 mg/mL), so 0.25 mg is 5 units. These are commonly cited research-community figures; there is no approved dose.",
+      "sideEffects": "Common: nausea and vomiting, facial flushing, headache, loss of appetite, yawning and fatigue, and in men spontaneous erections 1–5 hours after a dose. Skin: existing moles and freckles can darken, and new or atypical moles can appear. Serious reports include priapism (a prolonged, painful erection), kidney problems, and raised blood pressure from sympathetic stimulation.",
+      "cautions": "There are case reports of melanoma diagnosed during or after Melanotan II use, but they don't prove it caused the cancer. Have any new or changing mole checked by a doctor. Unregulated products are a real risk: in August 2026 the TGA tested seized Melanotan II nasal sprays and found amounts ranging from 22 mg to 54 mg in bottles labelled 30 mg. Contamination and non-sterile preparation are also concerns with injected products.",
+      "australia": "Melanotan II is listed in Schedule 4 (prescription only) of the October 2026 Poisons Standard and is not listed in Appendix D. No Melanotan II product is on the ARTG, so it is unapproved. The TGA warns against using Melanotan products and says supplying tanning products containing melanotan without a prescription is illegal.",
+      "sources": [
+        {
+          "label": "TGA, 17 Aug 2026: Melanotan II products found to be inconsistently dosed",
+          "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/melanotan-ii-tanning-peptide-products-found-be-inconsistently-dosed"
+        },
+        {
+          "label": "TGA: Don't risk using tanning products containing melanotan",
+          "url": "https://www.tga.gov.au/news/blog/dont-risk-using-tanning-products-containing-melanotan"
+        },
+        {
+          "label": "Melanotan II: review of the literature and case report (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148395/"
+        }
+      ]
+    }
+  ]
+}

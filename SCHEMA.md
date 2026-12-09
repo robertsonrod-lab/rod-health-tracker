@@ -55,3 +55,15 @@ A single token `HB1:` + base64url (RFC 4648 §5, no padding) of UTF-8 JSON. It m
 The app attaches the items to the most recent photo meal awaiting an estimate on that date (asks if ambiguous),
 or creates a new meal. Deep link form: `<app-url>#import=HB1:...` (opens in Safari; paste is the main path on iPhone,
 because the home-screen app has separate storage).
+
+## Other information (Disclaimers tab)
+
+`peptide-info.json` holds generic public reference notes (not personal) for the "Other information" panel on the Disclaimers tab. Each entry is keyed by the built-in peptide `id` in `peptides.json`:
+
+```
+{ "intro", "checked", "entries": [ { "id", "what", "benefits", "evidenceLevel",
+    "components"?: [peptideId], "dosing", "sideEffects", "cautions", "australia",
+    "sources": [ { "label", "url" } ] } ] }
+```
+
+The panel lists one collapsible entry per built-in peptide, in catalogue order. Component ids render as buttons that open that component's entry. The Disclaimers panel above it is unchanged.

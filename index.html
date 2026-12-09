@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 <header class="top">
@@ -255,10 +255,26 @@
 
   <!-- DISCLAIMERS -->
   <section id="tab-disclaimers" class="tab" hidden>
-    <div class="card">
-      <h2>Disclaimers</h2>
+    <div class="seg disc-jump" id="discJump" role="navigation" aria-label="Jump to section">
+      <button type="button" data-jump="discPanel">⚠️ Disclaimers</button>
+      <button type="button" data-jump="infoPanel">📚 Other information</button>
+    </div>
+
+    <!-- PART 1: DISCLAIMERS -->
+    <div class="card panel panel-disc" id="discPanel">
+      <div class="panel-head"><span class="panel-icon" aria-hidden="true">⚠️</span><h2>Disclaimers</h2></div>
       <p class="hint" id="discIntro">General reference info, not medical advice. Typical doses in the app are a starting suggestion only and stay editable.</p>
       <div id="discList"></div>
+    </div>
+
+    <div class="panel-divider" role="separator" aria-label="End of Disclaimers, start of Other information"><span>Other information below</span></div>
+
+    <!-- PART 2: OTHER INFORMATION -->
+    <div class="card panel panel-info" id="infoPanel">
+      <div class="panel-head"><span class="panel-icon" aria-hidden="true">📚</span><h2>Other information</h2></div>
+      <p class="hint" id="infoIntro">More detail on each peptide.</p>
+      <div id="infoList"></div>
+      <p class="hint panel-note">General information, not medical advice.</p>
     </div>
   </section>
 
@@ -315,6 +331,6 @@
   <button data-tab="more"><span>☰</span>More</button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

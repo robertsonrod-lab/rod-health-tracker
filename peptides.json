@@ -209,6 +209,30 @@
     "disclaimer": "Limited formal trial data for the combination; figures are commonly cited research-use."
   },
   {
+    "id": "cjc-dac-ipamorelin",
+    "name": "CJC-1295 with DAC + Ipamorelin",
+    "aka": [
+      "CJC-1295 DAC + Ipamorelin",
+      "CJC-1295 DAC/Ipamorelin",
+      "CJC DAC + Ipamorelin",
+      "CJC DAC/Ipamorelin",
+      "Ipamorelin with DAC",
+      "Ipamorelin + CJC-1295 DAC"
+    ],
+    "use": "Blend of long-acting CJC-1295 with DAC (a GHRH analogue) and ipamorelin (a ghrelin-receptor GH secretagogue), used to raise growth-hormone release. Ipamorelin has no DAC form; the DAC belongs to CJC-1295.",
+    "vial": "Commonly 5 mg CJC-1295 with DAC + 5 mg ipamorelin in one vial, often reconstituted in 2 mL (2.5 mg/mL of each)",
+    "vialMg": 5,
+    "waterMl": 2,
+    "mgPerMl": 2.5,
+    "typicalDose": 1,
+    "typicalDoseUnit": "mg",
+    "doseRange": "1 mg of each once weekly, based on CJC-1295 with DAC; up to 2 mg of each weekly is sometimes cited. Ipamorelin on its own is usually 200–300 mcg daily. The calculator counts the dose of each peptide.",
+    "frequency": "Once weekly (follows the long-acting CJC-1295 with DAC component)",
+    "evidence": "No human trial of the blend. CJC-1295 with DAC has small human studies; a 2006 phase 2 trial was halted after a participant's death, which was not shown to be drug-related. Ipamorelin has small human studies.",
+    "route": "subcutaneous",
+    "disclaimer": "No human trial of the blend. In a combined vial the two peptides are in a fixed 1:1 ratio, so they can't be dosed separately: a weekly 1 mg injection gives 1 mg of CJC-1295 with DAC plus 1 mg of ipamorelin, while ipamorelin on its own is usually dosed daily. CJC-1295 with DAC has a half-life of about 6–8 days and is dosed weekly; ipamorelin's is about 2 hours. A 2006 CJC-1295 phase 2 trial was halted after a participant's death, which was not shown to be drug-related. Both are Schedule 4 and Appendix D in Australia."
+  },
+  {
     "id": "tesamorelin",
     "name": "Tesamorelin",
     "aka": [
@@ -445,5 +469,29 @@
     "evidence": "FDA-approved product and dose for a specific indication.",
     "route": "subcutaneous",
     "disclaimer": "FDA-approved product and dose for a specific indication. A monthly cap applies to the approved product."
+  },
+  {
+    "id": "melanotan-2",
+    "name": "Melanotan II (MT-2)",
+    "aka": [
+      "Melanotan 2",
+      "Melanotan II",
+      "Melanotan-II",
+      "MT-2",
+      "MT2",
+      "MT II"
+    ],
+    "use": "Synthetic melanocortin (alpha-MSH analogue) used for skin tanning; also affects appetite and sexual function.",
+    "vial": "Commonly 10 mg lyophilized; often reconstituted in 2 mL (5 mg/mL) so 0.25 mg is 0.05 mL (5 units)",
+    "vialMg": 10,
+    "waterMl": 2,
+    "mgPerMl": 5,
+    "typicalDose": 250,
+    "typicalDoseUnit": "mcg",
+    "doseRange": "Start low, 0.1–0.25 mg. Loading: 0.25–0.5 mg once daily (often in the evening) until the tan develops. Maintenance: 0.5–1 mg once or twice weekly.",
+    "frequency": "Once daily during loading, then once or twice weekly for maintenance",
+    "evidence": "Small early human pilot studies only (1990s). No approved use anywhere for tanning. The TGA warns against Melanotan II.",
+    "route": "subcutaneous",
+    "disclaimer": "Small early human pilot studies only; no approved use for tanning. Commonly cited research figures: start low (0.1–0.25 mg), loading 0.25–0.5 mg daily, maintenance 0.5–1 mg once or twice weekly. Reported effects include nausea, flushing, appetite loss, spontaneous erections and darkening or new moles, with melanoma case reports. In Australia Melanotan II is Schedule 4 and unapproved; the TGA warns against using it. General information, not medical advice."
   }
 ]

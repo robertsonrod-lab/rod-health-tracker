@@ -445,6 +445,7 @@ let fSel = null, mfEditId = null, mfFromBuiltin = false;
 let lastPhotoFile = null;
 let BUILTIN_FOODS = [];
 let BUILTIN_PEPTIDES = [];
+let PEPTIDE_INFO = null;   // peptide-info.json: detailed notes for the Other information panel
 let builtinsReady = false;
 const SKIP_FOOD_NAMES = new Set(['meal photo', 'meal (photo)', 'meal', 'photo meal', 'meal (photo estimate)']);
 
@@ -574,9 +575,17 @@ async function loadBuiltins() {
       return Array.isArray(data) ? data : [];
     } catch (e) { return []; }
   };
-  const [foods, peps] = await Promise.all([loadJson('foods.json'), loadJson('peptides.json')]);
+  const loadInfo = async () => {
+    try {
+      const r = await fetch('peptide-info.json', { cache: 'no-cache' });
+      const data = r.ok ? await r.json() : null;
+      return data && Array.isArray(data.entries) ? data : null;
+    } catch (e) { return null; }
+  };
+  const [foods, peps, info] = await Promise.all([loadJson('foods.json'), loadJson('peptides.json'), loadInfo()]);
   BUILTIN_FOODS = foods.map(x => normaliseFoodDef(Object.assign({ builtin: true }, x)));
   BUILTIN_PEPTIDES = peps.map(normaliseBuiltinPep);
+  PEPTIDE_INFO = info;
   builtinsReady = true;
   return BUILTIN_FOODS;
 }
@@ -1472,7 +1481,72 @@ function refInfoHtml(p) {
     ${b.frequency ? `<tr><th>Frequency</th><td>${esc(b.frequency)}</td></tr>` : ''}
   </table>`;
 }
+/* ---------- Other information (Disclaimers tab, second panel) ---------- */
+function pepNameById(id) {
+  const b = BUILTIN_PEPTIDES.find(x => x.id === id);
+  return b ? b.name : id;
+}
+function infoEntryHtml(e, name) {
+  const row = (label, val) => val ? `<div class="info-row"><div class="info-label">${esc(label)}</div><div class="info-val">${esc(val)}</div></div>` : '';
+  let html = '';
+  html += row('What it is and how it works', e.what);
+  html += row('Proposed or claimed benefits', e.benefits);
+  html += row('Evidence level', e.evidenceLevel);
+  if (Array.isArray(e.components) && e.components.length) {
+    html += `<div class="info-row"><div class="info-label">Components</div><div class="info-val">` +
+      e.components.map(c => `<button type="button" class="comp-link" data-info-go="${esc(c)}">${esc(pepNameById(c))}</button>`).join(' ') +
+      `</div></div>`;
+  }
+  html += row('Typical research dosing and protocol', e.dosing);
+  html += row('Side effects', e.sideEffects);
+  html += row('Cautions and contraindications', e.cautions);
+  html += row('Australian status', e.australia);
+  const src = Array.isArray(e.sources) ? e.sources.filter(x => x && /^https:\/\//.test(x.url || '')) : [];
+  if (src.length) {
+    html += `<div class="info-row"><div class="info-label">Sources</div><ul class="info-sources">` +
+      src.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label || x.url)}</a></li>`).join('') + `</ul></div>`;
+  }
+  return `<details class="info-pep" data-info-id="${esc(e.id)}"><summary>${esc(name)}</summary><div class="info-body">${html}</div></details>`;
+}
+function renderOtherInfo() {
+  const list = $('#infoList'); if (!list) return;
+  const intro = $('#infoIntro');
+  if (!PEPTIDE_INFO) {
+    list.innerHTML = '<p class="hint">The other information has not loaded yet.</p>';
+    return;
+  }
+  if (intro) intro.textContent = [PEPTIDE_INFO.intro, PEPTIDE_INFO.checked].filter(Boolean).join(' ');
+  const byId = new Map(PEPTIDE_INFO.entries.map(e => [e.id, e]));
+  // One entry per built-in peptide, in catalogue order, so every peptide is covered.
+  const out = BUILTIN_PEPTIDES.map(p => {
+    const e = byId.get(p.id);
+    return e ? infoEntryHtml(e, p.name) : `<details class="info-pep" data-info-id="${esc(p.id)}"><summary>${esc(p.name)}</summary><div class="info-body"><p class="hint">No detailed information yet.</p></div></details>`;
+  });
+  list.innerHTML = out.join('');
+}
+function jumpToPanel(id) {
+  const el = document.getElementById(id); if (!el) return;
+  const top = $('.top'); const off = (top ? top.offsetHeight : 0) + 8;
+  const y = el.getBoundingClientRect().top + window.scrollY - off;
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  $$('#discJump button').forEach(b => b.classList.toggle('on', b.dataset.jump === id));
+}
+document.addEventListener('click', e => {
+  const j = e.target.closest('#discJump button');
+  if (j) { jumpToPanel(j.dataset.jump); return; }
+  const c = e.target.closest('[data-info-go]');
+  if (c) {
+    const d = document.querySelector(`#infoList details[data-info-id="${CSS.escape(c.dataset.infoGo)}"]`);
+    if (d) {
+      d.open = true;
+      const top = $('.top'); const off = (top ? top.offsetHeight : 0) + 8;
+      window.scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + window.scrollY - off), behavior: 'smooth' });
+    }
+  }
+});
+
 function renderDisclaimers() {
+  renderOtherInfo();
   const list = $('#discList'); if (!list) return;
   const items = BUILTIN_PEPTIDES.slice();
   if (!items.length) {
