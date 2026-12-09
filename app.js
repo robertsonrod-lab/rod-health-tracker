@@ -1509,7 +1509,7 @@ function infoEntryHtml(e, name) {
       srow('Light, heat and degradation:', st.handling) +
       srow('Notes:', st.notes) +
       (tags.length ? `<div class="storage-tags">${tags.map(t => `<span class="storage-tag">${esc(t)}</span>`).join('')}</div>` : '') +
-      (st.sourceType && !tags.includes(st.sourceType) ? `<div class="storage-src-type">${esc(st.sourceType)}</div>` : '') +
+      (st.sourceType && !tags.some(t => st.sourceType.includes(t)) ? `<div class="storage-src-type">${esc(st.sourceType)}</div>` : '') +
       (ss.length ? `<ul class="info-sources">` + ss.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label || x.url)}</a></li>`).join('') + `</ul>` : '') +
       `</div></div>`;
   }
