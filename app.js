@@ -1498,6 +1498,21 @@ function infoEntryHtml(e, name) {
       `</div></div>`;
   }
   html += row('Typical research dosing and protocol', e.dosing);
+  const st = e.storage && typeof e.storage === 'object' ? e.storage : null;
+  if (st) {
+    const srow = (label, val) => val ? `<div class="storage-line"><span class="storage-k">${esc(label)}</span> ${esc(val)}</div>` : '';
+    const tags = (Array.isArray(st.sourceTags) ? st.sourceTags : []).filter(Boolean);
+    const ss = (Array.isArray(st.sources) ? st.sources : []).filter(x => x && /^https:\/\//.test(x.url || ''));
+    html += `<div class="info-row info-storage"><div class="info-label">Storage &amp; shelf life</div><div class="info-val">` +
+      srow('Unmixed powder (lyophilised):', st.lyophilised) +
+      srow('Mixed (reconstituted):', st.reconstituted) +
+      srow('Light, heat and degradation:', st.handling) +
+      srow('Notes:', st.notes) +
+      (tags.length ? `<div class="storage-tags">${tags.map(t => `<span class="storage-tag">${esc(t)}</span>`).join('')}</div>` : '') +
+      (st.sourceType && !tags.includes(st.sourceType) ? `<div class="storage-src-type">${esc(st.sourceType)}</div>` : '') +
+      (ss.length ? `<ul class="info-sources">` + ss.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label || x.url)}</a></li>`).join('') + `</ul>` : '') +
+      `</div></div>`;
+  }
   html += row('Side effects', e.sideEffects);
   html += row('Cautions and contraindications', e.cautions);
   html += row('Australian status', e.australia);
@@ -1758,7 +1773,15 @@ function syringeFillOf(p) {
 function updateSyringeNote(p) {
   const note = $('#sPepNote'); if (!note) return;
   const fill = syringeFillOf(p);
-  note.textContent = fill.nasal ? 'Usually used as a nasal spray, not drawn in a syringe.' : '';
+  const nasal = fill.nasal ? 'Usually used as a nasal spray, not drawn in a syringe.' : '';
+  const sh = storageHintFor(p);
+  note.innerHTML = esc(nasal) + (nasal && sh ? '<br>' : '') + (sh ? `<span class="shelf-hint">${esc(sh)}</span>` : '');
+}
+function storageHintFor(p) {
+  if (!p || !PEPTIDE_INFO || !Array.isArray(PEPTIDE_INFO.entries)) return '';
+  const b = builtinForPep(p);
+  const e = b ? PEPTIDE_INFO.entries.find(x => x.id === b.id) : null;
+  return e && e.storage && e.storage.hint ? String(e.storage.hint) : '';
 }
 function syringeLastOf(id) {
   const map = S.settings && S.settings.syringeLast;

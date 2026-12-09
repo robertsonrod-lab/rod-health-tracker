@@ -69,3 +69,13 @@ because the home-screen app has separate storage).
 The panel lists one collapsible entry per built-in peptide, in catalogue order. Component ids render as buttons that open that component's entry. The Disclaimers panel above it is unchanged.
 
 Each Other information entry can also have `"videos": [ { "label": "Title — Channel", "url": "https://www.youtube.com/watch?v=..." } ]`, shown as a Videos list with a ▶ icon that opens in a new tab.
+
+Each Other information entry can also have a `"storage"` object, shown as a "Storage & shelf life" sub-section straight after the dosing row:
+
+```
+"storage": { "lyophilised", "reconstituted", "handling", "notes"?,
+             "sourceTags": ["Product information (approved drug)" | "Published stability study" | "Manufacturer/vendor guidance (not independently verified)"],
+             "sourceType"?, "sources": [ { "label", "url" } ], "hint" }
+```
+
+`hint` is a short one-line shelf-life note shown under the peptide picker on the Syringe tab. Blends use the most conservative guidance of their components.

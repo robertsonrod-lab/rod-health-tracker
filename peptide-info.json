@@ -30,7 +30,28 @@
           "label": "Retatrutide Explained: The Benefits, Risks & Online Buying Dangers! A Doctor Explains — Dr. Jen Caudle",
           "url": "https://www.youtube.com/watch?v=y4kZvYzZvS0"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "No retatrutide label or published storage study exists. For comparison only, the approved tirzepatide (Mounjaro) product is a ready-made liquid kept in the fridge at 2–8°C; a single-dose pen or vial can be kept unrefrigerated (up to 30°C) for up to 21 days in total. That is a different molecule and a different formulation, so it doesn't set a limit for retatrutide powder.",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          },
+          {
+            "label": "Mounjaro (tirzepatide) prescribing information, DailyMed",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "wolverine",
@@ -64,7 +85,24 @@
           "label": "BPC-157 & TB-500: The Truth About the Wolverine Stack — Dr. Alex Tatem",
           "url": "https://www.youtube.com/watch?v=i7BN8ZHv_u0"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "Blend of BPC-157 and TB-500. Uses the general guidance above for both components; no stability data for the blend itself.",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "klow",
@@ -96,7 +134,29 @@
           "label": "KLOW - Dr Explains The Peptide Stack For Healing, Inflammation and Regeneration — This Is Not Covered - Dr. Ashley Froese",
           "url": "https://www.youtube.com/watch?v=jcO1yJ1bHvo"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "Blend of GHK-Cu, BPC-157, TB-500 and KPV. No stability data for the blend; use the most conservative component limit. GHK-Cu quirk: a preformulation study found GHK-Cu breaks down by hydrolysis under basic (alkaline) and oxidative conditions, and to a lesser extent under acidic conditions, but was stable in water and pH 4.5–7.4 buffers for at least two weeks at 60°C (a lab stability test, not a shelf-life figure). Protect from light. GHK-Cu powder is normally blue; a clear or colourless solution or faded powder can mean the copper has been lost.",
+        "sourceType": "Published stability study (GHK-Cu degradation chemistry) + common vendor guidance",
+        "sources": [
+          {
+            "label": "GHK-Cu preformulation stability study, Pharm Dev Technol 2016 (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25384620/"
+          },
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Published stability study",
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "klow-3ml",
@@ -128,7 +188,29 @@
           "label": "KLOW - Dr Explains The Peptide Stack For Healing, Inflammation and Regeneration — This Is Not Covered - Dr. Ashley Froese",
           "url": "https://www.youtube.com/watch?v=jcO1yJ1bHvo"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "Same blend as KLOW (GHK-Cu, BPC-157, TB-500 and KPV), mixed in 3 mL. No stability data for the blend; use the most conservative component limit. GHK-Cu quirk: a preformulation study found GHK-Cu breaks down by hydrolysis under basic (alkaline) and oxidative conditions, and to a lesser extent under acidic conditions, but was stable in water and pH 4.5–7.4 buffers for at least two weeks at 60°C (a lab stability test, not a shelf-life figure). Protect from light. GHK-Cu powder is normally blue; a clear or colourless solution or faded powder can mean the copper has been lost.",
+        "sourceType": "Published stability study (GHK-Cu degradation chemistry) + common vendor guidance",
+        "sources": [
+          {
+            "label": "GHK-Cu preformulation stability study, Pharm Dev Technol 2016 (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25384620/"
+          },
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Published stability study",
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "kcu",
@@ -162,7 +244,25 @@
           "label": "GHK-Cu Peptide Benefits (And a Few Risks) Explained — Dr. Morales Plastic Surgery",
           "url": "https://www.youtube.com/watch?v=zR_suFDqpvU"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "\"KCU\" usually means GHK-Cu, sometimes a GHK-Cu/KPV blend. GHK-Cu quirk: a preformulation study found GHK-Cu breaks down by hydrolysis under basic (alkaline) and oxidative conditions, and to a lesser extent under acidic conditions, but was stable in water and pH 4.5–7.4 buffers for at least two weeks at 60°C (a lab stability test, not a shelf-life figure). Protect from light. GHK-Cu powder is normally blue; a clear or colourless solution or faded powder can mean the copper has been lost.",
+        "sourceType": "Published stability study (GHK-Cu degradation chemistry) + common vendor guidance",
+        "sources": [
+          {
+            "label": "GHK-Cu preformulation stability study, Pharm Dev Technol 2016 (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25384620/"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Published stability study",
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "bpc-157",
@@ -196,7 +296,24 @@
           "label": "Peptide BPC-157 - Does It Work? Breaking Down the Evidence and the Hype — Talking With Docs",
           "url": "https://www.youtube.com/watch?v=HIrI8STJPJo"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "tb-500",
@@ -226,7 +343,24 @@
           "label": "Is TB-500 Actually Thymosin Beta 4? The Science Explained — Dr. Greg Jones",
           "url": "https://www.youtube.com/watch?v=5kmKk85E8IQ"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "TB-500 is a fragment of thymosin beta-4. Some vendor pages claim the fragment is less stable in solution than BPC-157, but no published stability study was found to confirm this.",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "cjc-1295",
@@ -256,7 +390,24 @@
           "label": "CJC 1295 - Are you a good candidate for this growth hormone GH peptide for 2023!!! — Debra Durst, MD",
           "url": "https://www.youtube.com/watch?v=Q8GCjbWNwX0"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "Applies to both the DAC and no-DAC (Mod GRF 1-29) forms. No published stability study found for either.",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "ipamorelin",
@@ -286,7 +437,24 @@
           "label": "CJC-1295 vs Ipamorelin: Use Both or Just One? Dr. Jones Explains — Dr. Greg Jones",
           "url": "https://www.youtube.com/watch?v=5YLRJRI1h7c"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "cjc-ipamorelin",
@@ -320,7 +488,24 @@
           "label": "CJC-1295 vs Ipamorelin: Use Both or Just One? Dr. Jones Explains — Dr. Greg Jones",
           "url": "https://www.youtube.com/watch?v=5YLRJRI1h7c"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "Blend of CJC-1295 (usually no DAC) and ipamorelin. No stability data for the blend; use the general guidance for both components.",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "cjc-dac-ipamorelin",
@@ -358,7 +543,24 @@
           "label": "CJC-1295 vs Tesamorelin: A Doctor Reveals Which Is Overrated — Dr. Alex Tatem (CJC-1295 component video)",
           "url": "https://www.youtube.com/watch?v=E7RvvS-H4Xs"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "Blend of CJC-1295 with DAC and ipamorelin. No stability data for the blend; use the general guidance for both components.",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "tesamorelin",
@@ -388,7 +590,28 @@
           "label": "CJC-1295 vs Tesamorelin: A Doctor Reveals Which Is Overrated — Dr. Alex Tatem",
           "url": "https://www.youtube.com/watch?v=E7RvvS-H4Xs"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "Egrifta SV (2 mg single-dose vial): store at room temperature, 20–25°C (excursions 15–30°C allowed), in the original box to protect from light. Egrifta WR (11.6 mg vial): same, room temperature in the original box, protected from light; do not freeze.",
+        "reconstituted": "Egrifta SV is mixed with the supplied sterile water and must be used immediately; discard any unused solution, and don't refrigerate or freeze it after mixing. Egrifta WR is mixed with bacteriostatic water for 7 daily doses (one vial per week) and kept at room temperature; don't refrigerate or freeze it after mixing.",
+        "handling": "Roll or swirl gently; don't shake. Use only if clear, colourless and free of particles; discard if cloudy, discoloured or containing particles.",
+        "notes": "These figures are for the approved Egrifta products. Compounded or research tesamorelin may have a different beyond-use date on its pharmacy label; follow that label.",
+        "sourceType": "Product information (approved drug) (US Egrifta SV and Egrifta WR)",
+        "sources": [
+          {
+            "label": "FDA prescribing information: Egrifta WR (tesamorelin), storage",
+            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf"
+          },
+          {
+            "label": "Egrifta WR dosing and storage (manufacturer)",
+            "url": "https://hcp.egriftawr.com/dosing/"
+          }
+        ],
+        "hint": "Approved product: Egrifta SV use straight after mixing; Egrifta WR one mixed vial = 7 days, room temperature",
+        "sourceTags": [
+          "Product information (approved drug)"
+        ]
+      }
     },
     {
       "id": "mots-c",
@@ -418,7 +641,24 @@
           "label": "How does the MOTS-c Peptide Work? — Dr. Rob Swanda",
           "url": "https://www.youtube.com/watch?v=G-EGnaa1uTs"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "semax",
@@ -448,7 +688,24 @@
           "label": "The \"Limitless\" Peptide Actually Exists...SEMAX explained — Dr. Alex Tatem",
           "url": "https://www.youtube.com/watch?v=IzfOV0B5nuI"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "Usually sold as ready-made nasal drops, not a powder. The licensed Russian Semax 0.1% nasal drops (2025 label): store at 2–8°C, away from light, do not freeze; unopened shelf life 2 years.",
+        "reconstituted": "Licensed drops, once opened: keep at up to 25°C for no more than 30 days. Research-powder or compounded sprays have no established shelf life.",
+        "handling": "Keep capped, away from light. Don't use if cloudy, discoloured or containing particles.",
+        "notes": "The label figures are for the licensed Russian product; research-use Semax may differ.",
+        "sourceType": "Product information (approved drug) (Russian Semax label)",
+        "sources": [
+          {
+            "label": "Semax 0.1% nasal drops product information (Russian drug reference): storage",
+            "url": "https://www.lsgeotar.ru/drugs/semax-ABe6"
+          }
+        ],
+        "hint": "Licensed nasal drops: fridge 2–8°C; after opening ≤30 days at up to 25°C",
+        "sourceTags": [
+          "Product information (approved drug)"
+        ]
+      }
     },
     {
       "id": "selank",
@@ -478,7 +735,24 @@
           "label": "Doctor Explains the Semax & Selank Cognitive Peptide (Risks, Benefits & Who It’s For) — Dr. Jones, DC",
           "url": "https://www.youtube.com/watch?v=Beua3XywivM"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "Usually sold as ready-made nasal drops. The licensed Russian Selank 0.15% nasal drops: store protected from light at no more than 10°C; do not freeze; shelf life 2 years.",
+        "reconstituted": "Licensed drops, once opened: store at no more than 25°C for no more than 15 days. Research-powder or compounded sprays have no established shelf life.",
+        "handling": "Keep capped, protected from light, don't freeze. Don't use if cloudy, discoloured or containing particles.",
+        "notes": "The label figures are for the licensed Russian product; research-use Selank may differ.",
+        "sourceType": "Product information (approved drug) (Russian Selank label)",
+        "sources": [
+          {
+            "label": "Selank nasal drops 0.15% instructions (manufacturer, Russian)",
+            "url": "https://selank.ru/files/o-selanke/instruktsiya/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%D1%83%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8E%20%D0%BB%D0%B5%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82%D0%B0%20%D0%A1%D0%B5%D0%BB%D0%B0%D0%BD%D0%BA.pdf"
+          }
+        ],
+        "hint": "Licensed nasal drops: ≤10°C unopened; after opening ≤15 days at up to 25°C",
+        "sourceTags": [
+          "Product information (approved drug)"
+        ]
+      }
     },
     {
       "id": "ghk-cu",
@@ -508,7 +782,25 @@
           "label": "GHK-Cu Peptide Benefits (And a Few Risks) Explained — Dr. Morales Plastic Surgery",
           "url": "https://www.youtube.com/watch?v=zR_suFDqpvU"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "GHK-Cu quirk: a preformulation study found GHK-Cu breaks down by hydrolysis under basic (alkaline) and oxidative conditions, and to a lesser extent under acidic conditions, but was stable in water and pH 4.5–7.4 buffers for at least two weeks at 60°C (a lab stability test, not a shelf-life figure). Protect from light. GHK-Cu powder is normally blue; a clear or colourless solution or faded powder can mean the copper has been lost.",
+        "sourceType": "Published stability study (degradation chemistry only, no shelf-life figure) + common vendor guidance",
+        "sources": [
+          {
+            "label": "GHK-Cu preformulation stability study, Pharm Dev Technol 2016 (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25384620/"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Published stability study",
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "epithalon",
@@ -538,7 +830,24 @@
           "label": "I Investigated Epitalon's Claims - The Results Were Disappointing — Siim Land",
           "url": "https://www.youtube.com/watch?v=Z2tBiM7Zh6o"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "dsip",
@@ -568,7 +877,24 @@
           "label": "I'm a Pathologist. Do Sleep Peptides Work? DSIP, Epitalon, and Orexin — Dr. Amin Hedayat, MD",
           "url": "https://www.youtube.com/watch?v=eIxKdaCRUt4"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "sermorelin",
@@ -598,7 +924,24 @@
           "label": "Is Sermorelin Actually a “Safer HGH” (Doctor Explains) — Dr. Jones, DC",
           "url": "https://www.youtube.com/watch?v=9P4AOu0LWuE"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "The old approved Geref product is no longer sold. Compounded sermorelin carries a beyond-use date set by the pharmacy; follow that label.",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "kpv",
@@ -628,7 +971,24 @@
           "label": "KPV Peptide: Miracle Cure or Major Risk? — Pharmacist Michael",
           "url": "https://www.youtube.com/watch?v=5ph3S8mVuuE"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "aod-9604",
@@ -658,7 +1018,24 @@
           "label": "AOD-9604 A Weight Loss Peptide | Dr. Jones, DC — Dr. Jones, DC",
           "url": "https://www.youtube.com/watch?v=Kq1-V3-aPL8"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "thymosin-a1",
@@ -688,7 +1065,25 @@
           "label": "What Is Thymosin Alpha 1? How It Works and What the Clinical Data Shows — Josh Holyfield - Health Science",
           "url": "https://www.youtube.com/watch?v=d_ZW05Wrm_s"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "Zadaxin (the approved product in some countries, e.g. Italy): store in the fridge at 2–8°C; shelf life 36 months.",
+        "reconstituted": "Zadaxin, after mixing under sterile conditions with the supplied solvent: single use, within 24 hours; discard any unused solution. Research-use vials mixed with bacteriostatic water follow common vendor guidance of refrigeration and use within a few weeks, which is not verified.",
+        "handling": "Swirl gently; don't shake. Protect from light.",
+        "notes": "",
+        "sourceType": "Product information (approved drug) (Zadaxin, Italian product summary) for the approved product; otherwise common vendor guidance",
+        "sources": [
+          {
+            "label": "Zadaxin 1.6 mg/mL summary of product characteristics (Italy), section 6.4 storage",
+            "url": "https://farmaco-info.it/zadaxin-147026/riassunto-delle-caratteristiche-del-prodotto"
+          }
+        ],
+        "hint": "Approved Zadaxin: fridge 2–8°C; mixed = use within 24 hours",
+        "sourceTags": [
+          "Product information (approved drug)",
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "pt-141",
@@ -718,7 +1113,25 @@
           "label": "PT-141 Myths Busted! The Truth About This Game-Changing Sex Peptide | Sexual Wellness Podcast — Debra Durst, MD",
           "url": "https://www.youtube.com/watch?v=deUV6eDsdTs"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "The approved Vyleesi product is a ready-to-use liquid in a single-dose prefilled autoinjector, not a powder. Store at or below 25°C, do not freeze, protect from light. Compounded PT-141 powder: no published shelf life.",
+        "reconstituted": "Vyleesi is single-dose: use once and discard. Compounded PT-141 vials: no published stability study; common vendor guidance is refrigeration.",
+        "handling": "Check the liquid is clear and colourless; don't use if cloudy, discoloured or containing particles.",
+        "notes": "",
+        "sourceType": "Product information (approved drug) (US Vyleesi) for the approved product; compounded vials: no published data",
+        "sources": [
+          {
+            "label": "FDA prescribing information: Vyleesi (bremelanotide)",
+            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf"
+          }
+        ],
+        "hint": "Approved Vyleesi: single-dose autoinjector, ≤25°C, don't freeze",
+        "sourceTags": [
+          "Product information (approved drug)",
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     },
     {
       "id": "melanotan-2",
@@ -756,7 +1169,24 @@
           "label": "Injectable Peptide for Tanning?! Why you should AVOID this trend — Dr. Shereene Idriss",
           "url": "https://www.youtube.com/watch?v=J3JnvxwoKfg"
         }
-      ]
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "No published stability study found. Common vendor guidance is to refrigerate at 2–8°C and use within about 28 days when mixed with bacteriostatic water (BAC, sterile water with 0.9% benzyl alcohol). That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Don't use it if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "No published stability study or label storage data for Melanotan II was found. Unregulated products vary in strength, so storage can't make up for an unknown dose.",
+        "sourceType": "Pharmacy multi-dose rule + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Mixed (BAC water): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     }
   ]
 }
