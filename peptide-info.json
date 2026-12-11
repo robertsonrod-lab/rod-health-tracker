@@ -1187,6 +1187,153 @@
           "Manufacturer/vendor guidance (not independently verified)"
         ]
       }
+    },
+    {
+      "id": "glutathione",
+      "what": "Glutathione (reduced glutathione, GSH) is a small peptide made of three amino acids: glutamate, cysteine and glycine. It is made inside the body's cells and is the main antioxidant inside cells, helping neutralise reactive oxygen species. In the liver it is also used in phase II detoxification, where glutathione S-transferase enzymes attach glutathione to drugs, toxins and their breakdown products so they can be excreted. It cycles between its reduced form (GSH) and its oxidised form (GSSG, glutathione disulfide).",
+      "benefits": "Claimed benefits of injected glutathione include antioxidant and liver support, immune support, energy, anti-ageing and skin lightening. The biochemistry is well established, but raising glutathione by injection for general wellness is not well proven. Oral glutathione and NAC (N-acetylcysteine, which supplies cysteine for the body to make its own glutathione) are non-injectable alternatives; a 6-month trial found daily oral glutathione raised the body's glutathione stores.",
+      "evidenceLevel": "Biochemistry well established. Human trials in specific medical settings: a randomised, double-blind, placebo-controlled trial in 50 patients with advanced gastric cancer found intravenous glutathione (1.5 g/m2) before cisplatin, plus 600 mg intramuscularly on days 2–5, reduced cisplatin-related nerve damage. For skin lightening, systematic reviews find modest effects from oral and topical glutathione, and a 2025 review concluded intravenous glutathione is contraindicated because of lack of efficacy and side effects. Limited evidence for general wellness or anti-ageing by injection.",
+      "dosing": "App reference: 100–200 mg by intramuscular or subcutaneous injection, 1–3 times a week (commonly cited compounded/wellness figures). Default vial: 600 mg in 3 mL bacteriostatic water, or a compounded pre-mixed 200 mg/mL vial, so 100 mg is 0.5 mL (50 units) and 200 mg is 1 mL (100 units). There is no approved dose for injectable glutathione. Clinical settings have used intravenous doses, for example 600–1,200 mg or more (a cisplatin trial used 1.5 g/m2 IV). Subcutaneous injections can sting because of the acidity or volume, so intramuscular injection or smaller subcutaneous volumes are often used.",
+      "sideEffects": "Injection-site stinging, pain or redness, especially with subcutaneous injection. Hypersensitivity reactions, including rash and rarely anaphylaxis, have been reported. Inhaled (nebulised) glutathione caused airway narrowing in people with mild asthma in a small trial. In August 2026 the FDA reported at least 30 patients with adverse events after intravenous glutathione, including fever, chills, pain, dizziness, signs of shock and sepsis-like symptoms, some needing hospital; these were linked to compounded products made with dietary-supplement-grade glutathione and elevated endotoxin levels.",
+      "cautions": "Injectable glutathione is not approved for skin lightening. Compounded injectable products depend on ingredient quality and sterile preparation; the FDA has warned compounders since 2019, and again in 2026, not to use dietary-supplement-grade glutathione for injectables because it may contain endotoxins and other contaminants. People with asthma should be cautious with inhaled forms. Unregulated products may be mislabelled or contaminated.",
+      "australia": "Glutathione for parenteral use is listed in Schedule 4 (prescription only) of the October 2026 Poisons Standard. Oral and liposomal glutathione products are listed on the ARTG as complementary (listed) medicines, but a search of the ARTG found no injectable glutathione product. The TGA's December 2023 guidance on IV vitamin therapies notes that glutathione in IV drips is a Schedule 4 medicine available only on prescription, so advertising IV drips or injections containing glutathione is prohibited.",
+      "sources": [
+        {
+          "label": "Cascinu et al. 1995, J Clin Oncol: glutathione and cisplatin-induced neurotoxicity, randomised trial (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7799029/"
+        },
+        {
+          "label": "Sarkar et al. 2025, Int J Dermatol: glutathione as a skin-lightening agent, systematic review (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39444151/"
+        },
+        {
+          "label": "Richie et al. 2015, Eur J Nutr: oral glutathione supplementation RCT (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24791752/"
+        },
+        {
+          "label": "Marrades et al. 1997: nebulised glutathione and bronchoconstriction in mild asthma (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9279219/"
+        },
+        {
+          "label": "FDA, 27 Aug 2026: compounders should not use dietary supplement grade glutathione for injectables",
+          "url": "https://www.fda.gov/drugs/human-drug-compounding/fda-reminds-compounders-not-use-dietary-supplement-grade-glutathione-injectables"
+        },
+        {
+          "label": "TGA advertising guidance for IV vitamin-related therapies (Dec 2023): glutathione in IV drips is Schedule 4",
+          "url": "https://www.tga.gov.au/sites/default/files/2023-12/advertising-guidance-businesses-intravenous-iv-vitamin-related-therapies.pdf"
+        },
+        {
+          "label": "Poisons Standard October 2026 (Federal Register of Legislation)",
+          "url": "https://www.legislation.gov.au/F2026L01327/asmade"
+        }
+      ],
+      "videos": [
+        {
+          "label": "The Truth About Glutathione For Skin Whitening — Dr Dray",
+          "url": "https://www.youtube.com/watch?v=TVRsn9um4LQ"
+        },
+        {
+          "label": "What Happens to Your BODY When You Use GLUTATHIONE? — Dr. Paul Anderson",
+          "url": "https://www.youtube.com/watch?v=ynVykDSuw5Q"
+        },
+        {
+          "label": "Exposing dangerous glutathione ‘skin whitening’ IV drips in UK — Channel 4 News",
+          "url": "https://www.youtube.com/watch?v=uJfo2d_GzF4"
+        }
+      ],
+      "storage": {
+        "lyophilised": "No published shelf life found for glutathione powder. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "Glutathione oxidises readily to GSSG (glutathione disulfide) when exposed to oxygen, heat or light. Refrigerate at 2–8°C and protect from light. For a lyophilised vial mixed with bacteriostatic water (BAC), common vendor guidance is to use within about 28 days refrigerated; that 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, and oxidation can reduce potency before then. Compounded pre-mixed vials carry the compounding pharmacy's own beyond-use date on the label, which can differ: under USP <797> default beyond-use dates depend on how the preparation was made and tested, and a pharmacy may set longer dating from its own stability data, so follow the label. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep refrigerated, away from light and heat, and keep the vial closed between uses to limit air exposure. Don't use it if the solution is yellowed, cloudy, discoloured or has particles, or has a strong sulfurous smell, or if the seal is damaged. Avoid repeated warming and freeze-thaw cycles.",
+        "notes": "A US compounding pharmacy describes its compounded glutathione injection (200 mg/mL) as stored refrigerated at 2–8°C, protected from light, not frozen, with the beyond-use date on the prescription label. Compounded solution is often specified as clear and colourless.",
+        "sourceType": "Pharmacy multi-dose rule + compounding pharmacy guidance + common vendor guidance (not independently verified)",
+        "sources": [
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          },
+          {
+            "label": "Lake Hills Pharmacy: compounded glutathione injection, storage, stability and beyond-use dating",
+            "url": "https://www.lakehillsrx.com/medications/glutathione-injection"
+          }
+        ],
+        "hint": "Mixed or compounded: fridge 2–8°C, protect from light; BAC-mixed common guidance ~28 days, compounded vials per pharmacy label",
+        "sourceTags": [
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
+    },
+    {
+      "id": "ss-31",
+      "what": "SS-31 (elamipretide, also called Bendavia or MTP-131) is a synthetic tetrapeptide (four amino acids) designed to reach mitochondria, the parts of cells that make energy. It binds to cardiolipin, a fat found in the inner mitochondrial membrane, which helps stabilise the membrane structure and supports the electron transport chain and ATP (energy) production, and reduces oxidative stress. It is sold in the US as Forzinity.",
+      "benefits": "In Barth syndrome, a rare genetic mitochondrial disease, elamipretide improved knee muscle strength, which the FDA accepted as reasonably likely to predict benefit. It has also been studied in primary mitochondrial myopathy, dry age-related macular degeneration (geographic atrophy) and heart failure. Anti-ageing, energy and performance claims for general wellness use have not been tested in human trials.",
+      "evidenceLevel": "US FDA accelerated approval (19 September 2025) for Barth syndrome, based on a small trial (12 patients) and an open-label extension. The pivotal phase 3 MMPOWER-3 trial in primary mitochondrial myopathy (218 participants) did not meet its primary endpoints. The phase 2 ReCLAIM-2 trial in dry AMD with geographic atrophy did not meet its primary endpoints, though it reported slower loss of the photoreceptor layer (ellipsoid zone). The phase 2 PROGRESS-HF trial in heart failure with reduced ejection fraction found no improvement in heart size or function. No human trials for general anti-ageing or wellness.",
+      "dosing": "Approved Forzinity dose: 40 mg subcutaneously once daily for patients with Barth syndrome weighing at least 30 kg; 20 mg daily in adults with severe renal impairment (eGFR under 30) not on dialysis. Inject in the abdomen or outer thigh and rotate sites daily. Research-community figures for research vials are commonly 2–4 mg subcutaneously. Default vial: 50 mg in 2.5 mL (20 mg/mL), so 4 mg is 0.2 mL (20 units); 10 mg vials in 2 mL (5 mg/mL) are also common. At 20 mg/mL the 40 mg clinical dose would be 2 mL (200 units), more than one syringe holds.",
+      "sideEffects": "Injection-site reactions are very common: in the Barth syndrome placebo-controlled study all 12 patients on elamipretide had a local reaction, including redness (100%), pain (75%), firmness (67%) and itching (67%), with bruising and hives in some. Blood eosinophil counts often rose with use of 30 days or more, peaking around 90 days and returning to baseline over 6–12 months or after stopping, without related symptoms. Hypersensitivity reactions, including serious allergic reactions needing emergency treatment, have been reported, with rash, skin lesions, eczema-like dermatitis and cough.",
+      "cautions": "Contraindicated after a serious hypersensitivity reaction to elamipretide or its ingredients. Forzinity contains benzyl alcohol and is not approved for neonates or for intravenous use. Dose reduction is needed in severe renal impairment. The approved product is for Barth syndrome only; research-grade vials are unapproved and may vary in content.",
+      "australia": "Not found on the Australian Register of Therapeutic Goods (searched for elamipretide and Forzinity, December 2026) and not named in the October 2026 Poisons Standard, so it is unapproved in Australia. The Australian Mito Foundation describes elamipretide as approved overseas (in the US) for Barth syndrome.",
+      "sources": [
+        {
+          "label": "Forzinity (elamipretide) prescribing information, DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75"
+        },
+        {
+          "label": "FDA, 19 Sep 2025: accelerated approval of Forzinity, first treatment for Barth syndrome",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-grants-accelerated-approval-first-treatment-barth-syndrome"
+        },
+        {
+          "label": "MMPOWER-3 phase 3 trial in primary mitochondrial myopathy, Neurology 2023 (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37268435/"
+        },
+        {
+          "label": "ReCLAIM-2 phase 2 trial in dry AMD geographic atrophy (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599447/"
+        },
+        {
+          "label": "PROGRESS-HF phase 2 trial in heart failure, J Card Fail 2020 (PubMed)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32068002/"
+        },
+        {
+          "label": "Mito Foundation: elamipretide and Barth syndrome",
+          "url": "https://www.mito.org.au/mito-therapies/elamipretide-barth-syndrome/"
+        }
+      ],
+      "videos": [
+        {
+          "label": "SS-31 (Elamipretide): FDA-Approved Mitochondrial Peptide - Benefits, Dose, Frequency, Cycles — Quinn Stillson MD",
+          "url": "https://www.youtube.com/watch?v=cjUm5gkSwRk"
+        },
+        {
+          "label": "How does the SS-31 Peptide Work? (Elamipretide for Barth Syndome) — Dr. Rob Swanda",
+          "url": "https://www.youtube.com/watch?v=E2xhYiWNvk8"
+        },
+        {
+          "label": "SS-31: What the Evidence Shows About the 'Mitochondria Repair' Peptide — Dr. William Wallace",
+          "url": "https://www.youtube.com/watch?v=rPqiL6Woq6w"
+        }
+      ],
+      "storage": {
+        "lyophilised": "Research powder: no published shelf life found for this peptide. Common vendor guidance: keep the sealed powder frozen at −20°C for long-term storage, refrigerated at 2–8°C for shorter periods, and at room temperature only briefly (for example in transit). Keep it dry and away from light and heat.",
+        "reconstituted": "Approved Forzinity is a ready-made solution, not a powder: store unopened vials refrigerated at 2–8°C and do not freeze. After the first dose, an opened vial can be kept refrigerated (2–8°C) or at room temperature (20–25°C), and must be discarded 8 days after first opening. Research powder mixed with bacteriostatic water (BAC): no published stability study found; common vendor guidance is to refrigerate at 2–8°C and use within about 28 days. That 28-day figure is the pharmacy rule for an opened multi-dose container, a sterility limit, not proof the peptide stays chemically stable that long. Plain sterile water has no preservative, so treat it as short-lived: single use, or within about 24 hours refrigerated.",
+        "handling": "Swirl or roll gently to dissolve; don't shake. Keep away from light and heat, and avoid repeated warming. Forzinity is a clear, colourless to yellow solution; don't use it if it is cloudy or has particles. Don't use a mixed research vial if the solution is cloudy, discoloured or has particles, or if the seal is damaged. Avoid repeated freeze-thaw cycles of a mixed vial.",
+        "notes": "The 8-day figure applies to the approved Forzinity vials. Compounded or research elamipretide may have a different beyond-use date on its pharmacy label; follow that label.",
+        "sourceType": "Product information (approved drug) (US Forzinity) for the approved product; research powder: common vendor guidance",
+        "sources": [
+          {
+            "label": "Forzinity (elamipretide) prescribing information, DailyMed: storage and handling",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75"
+          },
+          {
+            "label": "ASHP summary of USP <797> terms: opened multi-dose containers discarded within 28 days unless the manufacturer says otherwise",
+            "url": "https://www.ashp.org/-/media/B56163CBB49C483C9C125A9C32019914.pdf"
+          }
+        ],
+        "hint": "Approved Forzinity: fridge 2–8°C, discard 8 days after first opening. Mixed research powder (BAC): common guidance ~28 days refrigerated",
+        "sourceTags": [
+          "Product information (approved drug)",
+          "Manufacturer/vendor guidance (not independently verified)"
+        ]
+      }
     }
   ]
 }

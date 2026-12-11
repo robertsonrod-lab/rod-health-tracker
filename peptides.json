@@ -493,5 +493,52 @@
     "evidence": "Small early human pilot studies only (1990s). No approved use anywhere for tanning. The TGA warns against Melanotan II.",
     "route": "subcutaneous",
     "disclaimer": "Small early human pilot studies only; no approved use for tanning. Commonly cited research figures: start low (0.1–0.25 mg), loading 0.25–0.5 mg daily, maintenance 0.5–1 mg once or twice weekly. Reported effects include nausea, flushing, appetite loss, spontaneous erections and darkening or new moles, with melanoma case reports. In Australia Melanotan II is Schedule 4 and unapproved; the TGA warns against using it. General information, not medical advice."
+  },
+  {
+    "id": "glutathione",
+    "name": "Glutathione",
+    "aka": [
+      "Glutathione (reduced)",
+      "L-Glutathione",
+      "GSH",
+      "Reduced glutathione"
+    ],
+    "use": "Reduced glutathione, the body's main intracellular antioxidant tripeptide, used by injection for antioxidant and liver support and (off-label, not approved) for skin lightening.",
+    "vial": "Commonly a 600 mg lyophilized vial reconstituted with 3 mL bacteriostatic water (200 mg/mL), or a compounded pre-mixed 200 mg/mL vial (for example 5, 10 or 30 mL)",
+    "vialMg": 600,
+    "waterMl": 3,
+    "mgPerMl": 200,
+    "typicalDose": 100,
+    "typicalDoseUnit": "mg",
+    "doseRange": "Commonly cited compounded/wellness figures: 100–200 mg by intramuscular or subcutaneous injection, 1–3 times a week. At 200 mg/mL, 100 mg is 0.5 mL (50 units) and 200 mg is 1 mL (100 units). Clinical trials have used larger intravenous doses (for example 1.5 g/m2 IV, or 600 mg IM on following days, in a cisplatin-neuropathy trial).",
+    "frequency": "1–3 times a week",
+    "evidence": "Well-established biochemistry. Human trials exist in specific medical settings (for example preventing cisplatin-induced nerve damage); evidence for general wellness or anti-ageing by injection is limited. Injectable glutathione is not approved for skin lightening.",
+    "route": "subcutaneous",
+    "disclaimer": "Well-established biochemistry, but human evidence for general wellness or anti-ageing by injection is limited; trials exist in specific medical settings such as preventing cisplatin-induced nerve damage. Commonly cited compounded figures: 100–200 mg intramuscularly or subcutaneously, 1–3 times a week. Injections can sting, and hypersensitivity reactions including rash and, rarely, anaphylaxis have been reported. In Australia glutathione for parenteral use is Schedule 4 (prescription only); oral and liposomal glutathione products are listed on the ARTG as complementary medicines. The FDA warned in August 2026 about adverse events, including sepsis-like reactions, from compounded injectable glutathione made with dietary-supplement-grade ingredient. General information, not medical advice."
+  },
+  {
+    "id": "ss-31",
+    "name": "SS-31 (elamipretide)",
+    "aka": [
+      "SS-31",
+      "SS31",
+      "SS 31",
+      "Elamipretide",
+      "Bendavia",
+      "MTP-131",
+      "Forzinity"
+    ],
+    "use": "Mitochondria-targeted tetrapeptide (elamipretide) that binds cardiolipin on the inner mitochondrial membrane; approved in the US as Forzinity for Barth syndrome.",
+    "vial": "Research vials commonly 10 mg or 50 mg lyophilized; for example 50 mg in 2.5 mL (20 mg/mL) or 10 mg in 2 mL (5 mg/mL). The approved Forzinity product is a ready-made 80 mg/mL solution (280 mg/3.5 mL)",
+    "vialMg": 50,
+    "waterMl": 2.5,
+    "mgPerMl": 20,
+    "typicalDose": 4,
+    "typicalDoseUnit": "mg",
+    "doseRange": "Research-community figures are commonly 2–4 mg subcutaneously (at 20 mg/mL, 4 mg is 0.2 mL or 20 units). The approved Forzinity dose for Barth syndrome is 40 mg subcutaneously once daily (20 mg daily in adults with severe renal impairment not on dialysis).",
+    "frequency": "Research use varies; the approved clinical dose is once daily",
+    "evidence": "US FDA accelerated approval (September 2025) for Barth syndrome. Phase 3 in primary mitochondrial myopathy and phase 2 trials in dry AMD and heart failure did not meet their primary endpoints. No human trials for general anti-ageing or wellness use.",
+    "route": "subcutaneous",
+    "disclaimer": "US FDA accelerated approval (September 2025) as Forzinity for Barth syndrome only, based on improved knee muscle strength, with a confirmatory trial required. Phase 3 in primary mitochondrial myopathy and phase 2 trials in dry AMD and heart failure did not meet their primary endpoints; no human trials support general anti-ageing or wellness use. Injection-site reactions (redness, pain, itching, firmness) are very common, and serious hypersensitivity reactions have been reported. Not on the Australian Register of Therapeutic Goods, so unapproved in Australia. General information, not medical advice."
   }
 ]
