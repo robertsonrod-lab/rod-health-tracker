@@ -6,7 +6,7 @@ Exported from More → Export backup, loaded with More → Import data.
 ```
 {
   "version": 1,
-  "settings": { "goal": kg|null, "height": cm|null, "age": n|null, "sex": "male"|"female", "activity": "sedentary|light|moderate|very|extra",
+  "settings": { "goal": kg (50–150, default 89), "height": cm|null, "age": n|null, "sex": "male"|"female", "activity": "sedentary|light|moderate|very|extra",
                 "calMin": n, "calMax": n, "protein": g, "bandLow": kg|null, "bandHigh": kg|null, "lostBasis": "peak"|"start", "targetBmi": n,
                 "syringeLast": { "<peptideId>": { "vialMg": n, "waterMl": n, "dose": n, "doseUnit": "mg"|"mcg", "units"?: n, "updatedAt": iso } } },
   "weights":  [ { "id", "date": "YYYY-MM-DD", "kg": n } ],                       // one per date; latest re-weigh wins
@@ -79,3 +79,9 @@ Each Other information entry can also have a `"storage"` object, shown as a "Sto
 ```
 
 `hint` is a short one-line shelf-life note shown under the peptide picker on the Syringe tab. Blends use the most conservative guidance of their components.
+
+## Goal weight (since v21)
+
+`settings.goal` is the goal weight in kg. It defaults to **89** and must be between 50 and 150 kg. On load and on import, a missing, null or out-of-range goal is replaced with 89, so backups made before v21 (or with `"goal": null`) load with 89 kg. Exports always include the current goal.
+
+It can be changed from the **Goal weight** card on the Weight tab (just under the summary metrics), which has − / + buttons in 0.5 kg steps and a number box. It can also be changed from the Goal field on the Deficit tab, the Goal weight field under More → Targets, or the "Set … as goal weight" button on the BMI target card. All of these write the same `settings.goal`. Changing it immediately updates the Weight tab "To goal" metric, the dashed goal line on the weight chart, the saved-weight summary ("x kg to <goal>"), the goal-reached ETA on the Deficit tab, and the other goal inputs.

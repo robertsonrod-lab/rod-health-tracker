@@ -57,10 +57,13 @@ function daysBetween(a, b) {
 }
 
 /* ---------- State ---------- */
+const DEFAULT_GOAL = 89, GOAL_MIN = 50, GOAL_MAX = 150;
+function validGoal(v) { const n = num(v); return Number.isFinite(n) && n >= GOAL_MIN && n <= GOAL_MAX ? Math.round(n * 10) / 10 : null; }
+function goalKg() { return validGoal(S.settings.goal) ?? DEFAULT_GOAL; }
 function emptyState() {
   return {
     version: 1,
-    settings: { goal: null, height: null, age: null, sex: 'male', activity: 'light', calMin: 1900, calMax: 2100, protein: 150, bandLow: null, bandHigh: null, lostBasis: 'peak', targetBmi: 25, syringeLast: {} },
+    settings: { goal: DEFAULT_GOAL, height: null, age: null, sex: 'male', activity: 'light', calMin: 1900, calMax: 2100, protein: 150, bandLow: null, bandHigh: null, lostBasis: 'peak', targetBmi: 25, syringeLast: {} },
     weights: [], food: [], foods: [], dayNotes: {}, peptides: [], doses: [], schedule: [], health: [], profile: [], importedCodes: [],
   };
 }
@@ -70,6 +73,7 @@ function normalise(s) {
   out.settings = Object.assign(emptyState().settings, (s && s.settings) || {});
   if (!out.settings.syringeLast || typeof out.settings.syringeLast !== 'object' || Array.isArray(out.settings.syringeLast)) out.settings.syringeLast = {};
   if (!Number.isFinite(num(out.settings.targetBmi))) out.settings.targetBmi = 25;
+  out.settings.goal = validGoal(out.settings.goal) ?? DEFAULT_GOAL; // missing/invalid goal (older data) falls back to 89 kg
   for (const k of ['weights', 'food', 'foods', 'peptides', 'doses', 'schedule', 'health', 'profile', 'importedCodes']) if (!Array.isArray(out[k])) out[k] = [];
   if (!out.dayNotes || typeof out.dayNotes !== 'object') out.dayNotes = {};
   for (const k of ['weights', 'food', 'foods', 'peptides', 'doses', 'health', 'profile']) out[k].forEach(x => { if (!x.id) x.id = uid(); });
@@ -141,7 +145,7 @@ function weightSummary(ws, entry) {
   const parts = [`Saved ${kg(entry.kg)} kg for ${fmtDate(entry.date)}.`];
   if (prev) parts.push(`${signed(entry.kg - prev.kg)} kg vs ${fmtDate(prev.date)} (${kg(prev.kg)}).`);
   if (lastMon) parts.push(`${signed(entry.kg - lastMon.kg)} kg vs last Monday (${fmtDate(lastMon.date)}).`);
-  const g = S.settings.goal;
+  const g = goalKg();
   if (g) parts.push(entry.kg > g ? `${kg(entry.kg - g)} kg to ${g}.` : `At or below your ${g} kg goal!`);
   if (Number.isFinite(priorMin) && entry.kg < priorMin) parts.push('🎉 New low!');
   return parts.join(' ');
@@ -239,7 +243,7 @@ function renderBmi() {
   }
   if (actionsEl) {
     const canSet = Number.isFinite(targetKg);
-    const already = canSet && num(st.goal) === targetKg;
+    const already = canSet && goalKg() === targetKg;
     actionsEl.innerHTML = canSet
       ? `<button class="btn" type="button" id="bmiSetGoal" data-kg="${targetKg}"${already ? ' disabled' : ''}>${already ? `Goal is already ${kg1(targetKg)} kg` : `Set ${kg1(targetKg)} kg as goal weight`}</button>`
       : '';
@@ -249,11 +253,12 @@ function renderBmi() {
 function lostBasis() { return S.settings.lostBasis === 'start' ? 'start' : 'peak'; }
 function renderWeight() {
   const ws = sortedWeights();
-  const g = S.settings.goal;
+  const g = goalKg();
   const m = $('#wMetrics'); if (!m) return;
   const chart = $('#wChart'), trend = $('#wTrend'), mondays = $('#wMondays'), table = $('#wTable');
   if (!ws.length) {
-    m.innerHTML = metric('—', 'Latest', 'Add your first weight below') + metric(g ? g + ' kg' : '—', 'Goal');
+    m.innerHTML = metric('—', 'Latest', 'Add your first weight below') + metric(g + ' kg', 'Goal');
+    renderGoalCtl();
     if (chart) chart.innerHTML = '<p class="hint">Your chart appears after the first reading.</p>';
     if (trend) trend.innerHTML = '<h2>Trend</h2><p class="hint">Not enough readings yet.</p>';
     if (mondays) mondays.innerHTML = '<p class="hint">No Monday readings yet.</p>';
@@ -273,7 +278,7 @@ function renderWeight() {
   const lostDetail = `from ${basis} ${kg(ref.kg)} kg, ${fmtDate(ref.date)}`;
   m.innerHTML =
     metric(kg(latest.kg) + ' kg', 'Latest', fmtDate(latest.date)) +
-    metric(g ? (latest.kg > g ? kg(latest.kg - g) + ' kg' : 'Reached!') : 'Set goal', g ? `To goal (${g} kg)` : 'Goal (More tab)', '', g && latest.kg <= g ? 'good' : '') +
+    metric(latest.kg > g ? kg(latest.kg - g) + ' kg' : 'Reached!', `To goal (${kg(g)} kg)`, '', latest.kg <= g ? 'good' : '') +
     metric(kg(low.kg) + ' kg', 'Lowest', fmtDate(low.date), 'good') +
     `<div class="metric ${lostTone}" id="wLost">
       <div class="v">${esc(lostVal)}</div>
@@ -320,12 +325,12 @@ function renderWeight() {
 }
 
 function weightChart(pts, low) {
-  const g = S.settings.goal, bl = num(S.settings.bandLow), bh = num(S.settings.bandHigh);
+  const g = goalKg(), bl = num(S.settings.bandLow), bh = num(S.settings.bandHigh);
   const daily = lastWeightByDay();
   const smas = pts.map(p => sma7At(daily, p.date));
   const vals = pts.map(p => p.kg).concat(smas.filter(Number.isFinite));
   let lo = Math.min(...vals), hi = Math.max(...vals);
-  if (g) { lo = Math.min(lo, g); hi = Math.max(hi, g); }
+  lo = Math.min(lo, g); hi = Math.max(hi, g);
   if (Number.isFinite(bl) && Number.isFinite(bh) && wRange === 'all') lo = Math.min(lo, bl);
   lo = Math.floor((lo - 0.4) * 2) / 2; hi = Math.ceil((hi + 0.4) * 2) / 2;
   const W = 360, H = 230, L = 34, R = 10, T = 12, B = 54;
@@ -340,7 +345,7 @@ function weightChart(pts, low) {
     const top = y(Math.min(bh, hi)), bot = y(Math.max(bl, lo));
     if (bot > top) s += `<rect x="${L}" y="${top}" width="${W - L - R}" height="${bot - top}" style="fill:var(--band)" opacity=".25"/>`;
   }
-  if (g) s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" style="stroke:var(--goal)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W - R}" y="${y(g) - 4}" text-anchor="end" style="fill:var(--goal)">Goal ${g}</text>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" style="stroke:var(--goal)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W - R}" y="${y(g) - 4}" text-anchor="end" style="fill:var(--goal)">Goal ${kg(g)}</text>`;
   const smaPts = pts.map((p, i) => Number.isFinite(smas[i]) ? `${x(i).toFixed(1)},${y(smas[i]).toFixed(1)}` : null).filter(Boolean);
   if (smaPts.length) s += `<polyline fill="none" class="sma-line" style="stroke:var(--sma)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" points="${smaPts.join(' ')}"/>`;
   s += `<polyline fill="none" class="weight-line" style="stroke:var(--accent)" stroke-width="2" stroke-linejoin="round" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.kg).toFixed(1)}`).join(' ')}"/>`;
@@ -359,6 +364,41 @@ function weightChart(pts, low) {
   s += `<div class="chart-legend"><span class="lg"><span class="lg-swatch lg-weight"></span> Weight</span><span class="lg"><span class="lg-swatch lg-sma"></span> 7-day SMA</span></div>`;
   return s;
 }
+
+/* ---------- Goal weight control ---------- */
+function syncGoalInputs(except) {
+  const g = goalKg();
+  for (const f of [$('#dForm'), $('#setForm')]) if (f && f.goal && f.goal !== except && document.activeElement !== f.goal) f.goal.value = g;
+  const gi = $('#goalInput'); if (gi && gi !== except && document.activeElement !== gi) gi.value = kg(g);
+}
+function renderGoalCtl() {
+  const gi = $('#goalInput'); if (!gi) return;
+  if (document.activeElement !== gi) gi.value = kg(goalKg());
+  const note = $('#goalNote');
+  if (note) {
+    const ws = sortedWeights(), g = goalKg();
+    note.textContent = ws.length ? (ws[ws.length - 1].kg > g ? kg(ws[ws.length - 1].kg - g) + ' kg to go from your latest ' + kg(ws[ws.length - 1].kg) + ' kg.' : 'Latest ' + kg(ws[ws.length - 1].kg) + ' kg is at or below your goal.') : 'Used for the chart goal line and "to goal" figures.';
+  }
+}
+function setGoal(v) {
+  const g = validGoal(v);
+  if (g === null) { toast('Goal weight must be between ' + GOAL_MIN + ' and ' + GOAL_MAX + ' kg'); const gi = $('#goalInput'); if (gi) gi.value = kg(goalKg()); return false; }
+  S.settings.goal = g; save();
+  syncGoalInputs(); renderGoalCtl();
+  const df = $('#dForm'); if (df && df.goal) df.goal.value = g;
+  renderWeight(); renderDeficit(); renderMore();
+  return true;
+}
+function stepGoal(dir) {
+  const cur = goalKg();
+  let next = dir > 0 ? (Math.floor(cur * 2 + 1e-9) + 1) / 2 : (Math.ceil(cur * 2 - 1e-9) - 1) / 2;
+  next = Math.min(GOAL_MAX, Math.max(GOAL_MIN, next));
+  if (setGoal(next)) toast('Goal set to ' + kg(next) + ' kg');
+}
+on('#goalMinus', 'click', () => stepGoal(-1));
+on('#goalPlus', 'click', () => stepGoal(1));
+on('#goalInput', 'change', e => { if (setGoal(e.target.value)) toast('Goal set to ' + kg(goalKg()) + ' kg'); $('#goalInput').value = kg(goalKg()); });
+on('#goalInput', 'keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
 
 on('#wRange', 'click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -384,7 +424,7 @@ on('#bmiCard', 'click', e => {
   if (!b || b.disabled) return;
   const t = num(b.dataset.kg);
   if (!Number.isFinite(t)) return;
-  S.settings.goal = t;
+  S.settings.goal = validGoal(t) ?? goalKg();
   save();
   const f = $('#dForm');
   if (f && f.goal) f.goal.value = t;
@@ -1322,7 +1362,7 @@ function renderDeficit() {
     if (f.age) f.age.value = st.age ?? '';
     if (f.sex) f.sex.value = st.sex || 'male';
     if (f.act) f.act.value = st.activity || 'light';
-    if (f.goal) f.goal.value = st.goal ?? '';
+    if (f.goal) f.goal.value = goalKg();
     const tot = dayTotals(todayISO());
     if (f.intake) f.intake.value = tot.hasCal ? Math.round(tot.cal) : (Number.isFinite(num(st.calMin)) ? Math.round((num(st.calMin) + num(st.calMax)) / 2) : 2000);
     f.dataset.init = '1';
@@ -1360,14 +1400,16 @@ function renderDeficit() {
 }
 on('#dForm', 'input', e => {
   const f = $('#dForm'), st = S.settings;
-  const map = { ht: 'height', age: 'age', goal: 'goal' };
+  const map = { ht: 'height', age: 'age' };
   if (map[e.target.name]) { const v = num(e.target.value); st[map[e.target.name]] = Number.isFinite(v) ? v : null; save(); }
+  if (e.target.name === 'goal') { const v = validGoal(e.target.value); if (v !== null) { st.goal = v; save(); renderGoalCtl(); syncGoalInputs(e.target); } }
   if (e.target.name === 'sex') { st.sex = f.sex.value; save(); }
   if (e.target.name === 'act') { st.activity = f.act.value; save(); }
   renderDeficit();
   if (e.target.name === 'goal') renderWeight();
   if (e.target.name === 'ht') renderBmi();
 });
+on('#dForm', 'change', e => { if (e.target.name === 'goal') { e.target.value = goalKg(); renderDeficit(); } });
 on('#dForm', 'submit', e => e.preventDefault());
 
 /* ========== PEPTIDES ========== */
@@ -2014,7 +2056,7 @@ function renderMore() {
     <div class="row" style="margin-top:4px"><button class="btn sm" data-hedit="${h.id}">Edit</button><button class="btn sm danger" data-hdel="${h.id}">Delete</button></div></div></div>`).join('') : '<p class="hint">No entries yet.</p>';
   $('#profList').innerHTML = S.profile.length ? `<table>${S.profile.map(p => `<tr><th>${esc(p.label)}</th><td>${esc(p.value)}</td><td class="n"><button class="btn sm danger" data-profdel="${p.id}">✕</button></td></tr>`).join('')}</table>` : '<p class="hint">No profile items.</p>';
   const f = $('#setForm'), st = S.settings;
-  for (const k of ['goal', 'protein', 'calMin', 'calMax', 'bandLow', 'bandHigh']) if (document.activeElement !== f[k]) f[k].value = st[k] ?? '';
+  for (const k of ['goal', 'protein', 'calMin', 'calMax', 'bandLow', 'bandHigh']) if (document.activeElement !== f[k]) f[k].value = k === 'goal' ? goalKg() : (st[k] ?? '');
   const bytes = (localStorage.getItem(KEY) || '').length;
   $('#storageInfo').textContent = `Using about ${(bytes / 1024).toFixed(0)} KB of this phone's app storage (roughly 5,000 KB available). Meal photos take the most space.`;
 }
@@ -2035,8 +2077,11 @@ $('#profForm').addEventListener('submit', e => { e.preventDefault(); const f = e
 $('#profList').addEventListener('click', e => { const d = e.target.closest('[data-profdel]'); if (d && confirm('Delete this profile item?')) { S.profile = S.profile.filter(p => p.id !== d.dataset.profdel); save(); renderAll(); } });
 $('#setForm').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target;
-  for (const k of ['goal', 'protein', 'calMin', 'calMax', 'bandLow', 'bandHigh']) { const v = num(f[k].value); S.settings[k] = Number.isFinite(v) ? v : null; }
-  save(); $('#dForm').dataset.init = ''; renderAll(); toast('Targets saved');
+  for (const k of ['protein', 'calMin', 'calMax', 'bandLow', 'bandHigh']) { const v = num(f[k].value); S.settings[k] = Number.isFinite(v) ? v : null; }
+  const gv = validGoal(f.goal.value);
+  if (f.goal.value.trim() !== '' && gv === null) { toast('Goal weight must be between ' + GOAL_MIN + ' and ' + GOAL_MAX + ' kg'); f.goal.value = goalKg(); }
+  else if (gv !== null) S.settings.goal = gv;
+  save(); $('#dForm').dataset.init = ''; renderAll(); renderGoalCtl(); toast('Targets saved');
 });
 
 $('#exportBtn').addEventListener('click', async () => {
@@ -2080,7 +2125,7 @@ $('#wipeBtn').addEventListener('click', () => {
 });
 
 /* ---------- Boot ---------- */
-function renderAll() { renderBanner(); renderWeight(); renderFood(); renderDeficit(); renderPeptides(); renderSyringe(); renderDisclaimers(); renderMore(); }
+function renderAll() { renderBanner(); renderWeight(); renderGoalCtl(); renderFood(); renderDeficit(); renderPeptides(); renderSyringe(); renderDisclaimers(); renderMore(); }
 function resetForms() { resetWeightForm(); resetFoodForm(); resetDoseForm(); resetHealthForm(); }
 $('#fDay').value = todayISO();
 function bootHash() {

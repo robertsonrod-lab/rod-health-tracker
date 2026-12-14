@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 <header class="top">
@@ -27,6 +27,15 @@
   <!-- WEIGHT -->
   <section id="tab-weight" class="tab">
     <div class="metrics" id="wMetrics"></div>
+    <div class="card goal-card" id="goalCard">
+      <div class="goal-head"><h2>Goal weight</h2><span class="hint" id="goalNote"></span></div>
+      <div class="goal-ctl" role="group" aria-label="Goal weight">
+        <button class="btn goal-step" type="button" id="goalMinus" aria-label="Lower goal by 0.5 kg">−</button>
+        <label class="goal-in"><input type="number" id="goalInput" step="0.5" min="50" max="150" inputmode="decimal" aria-label="Goal weight in kg"><span>kg</span></label>
+        <button class="btn goal-step" type="button" id="goalPlus" aria-label="Raise goal by 0.5 kg">+</button>
+      </div>
+      <p class="hint">Tap − or + to change by 0.5 kg, or type a goal (50–150 kg). Saved on this phone and used everywhere the goal appears.</p>
+    </div>
     <div class="card" id="bmiCard">
       <h2>BMI target</h2>
       <div class="grid2">
@@ -167,7 +176,7 @@
         <label>Sex<select name="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
         <label class="span2">Activity<select name="act"></select></label>
         <label>Daily intake (cal)<input type="number" name="intake" inputmode="numeric"></label>
-        <label>Goal (kg)<input type="number" name="goal" step="0.1" inputmode="decimal"></label>
+        <label>Goal (kg)<input type="number" name="goal" step="0.5" min="50" max="150" inputmode="decimal"></label>
       </div>
       <p class="hint">Weight defaults to your latest reading. Height, age, sex, activity and goal are saved.</p>
     </form>
@@ -293,7 +302,7 @@
     <form class="card form" id="setForm">
       <h2>Targets</h2>
       <div class="grid2">
-        <label>Goal weight (kg)<input type="number" name="goal" step="0.1"></label>
+        <label>Goal weight (kg)<input type="number" name="goal" step="0.5" min="50" max="150" inputmode="decimal"></label>
         <label>Protein target (g)<input type="number" name="protein"></label>
         <label>Daily cal from<input type="number" name="calMin"></label>
         <label>Daily cal to<input type="number" name="calMax"></label>
@@ -331,6 +340,6 @@
   <button data-tab="more"><span>☰</span>More</button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

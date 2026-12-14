@@ -172,3 +172,12 @@ button.linkish{background:none;border:none;color:var(--accent);padding:0;min-hei
   :root:not([data-theme=light]) .storage-tag{border-color:#3a4a6a;background:#1d2a44;color:#c7d6f2}
   :root:not([data-theme=light]) .storage-src-type,:root:not([data-theme=light]) .shelf-hint{color:#9aa4b3}
 }
+
+/* Goal weight control (v21) */
+.goal-card h2{margin:0}
+.goal-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.goal-ctl{display:flex;align-items:center;gap:10px}
+.goal-step{flex:0 0 56px;min-height:48px;font-size:26px;font-weight:700;line-height:1;padding:0}
+.goal-in{flex:1;position:relative;display:block}
+.goal-in input{text-align:center;font-size:22px;font-weight:700;min-height:48px;padding-right:34px}
+.goal-in span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
